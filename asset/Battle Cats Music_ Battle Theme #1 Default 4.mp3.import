@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://br0x3oh3l148l"
+path="res://.godot/imported/Battle Cats Music_ Battle Theme #1 Default 4.mp3-e08de1e81ffce47087ab249762f70cc1.mp3str"
+
+[deps]
+
+source_file="res://asset/Battle Cats Music_ Battle Theme #1 Default 4.mp3"
+dest_files=["res://.godot/imported/Battle Cats Music_ Battle Theme #1 Default 4.mp3-e08de1e81ffce47087ab249762f70cc1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

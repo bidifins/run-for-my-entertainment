@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://x6650l0pe183"]
+
+[ext_resource type="Script" uid="uid://bx6ah34gpf3ta" path="res://block.gd" id="1_y7mdc"]
+[ext_resource type="Texture2D" uid="uid://b7vv0wkn6xcyp" path="res://asset/icon.svg" id="2_kmd4w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(118, 120)
+
+[node name="Block" type="Area2D" unique_id=1062658158]
+script = ExtResource("1_y7mdc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=301525723]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("2_kmd4w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1993398142]
+shape = SubResource("RectangleShape2D_4kxuq")

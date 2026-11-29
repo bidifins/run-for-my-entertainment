@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dpjfkydw5l5tq"]
+
+[ext_resource type="Script" uid="uid://b1sobygkefhkg" path="res://asset/layout/layout-test/scene/chunk.gd" id="1_srjjl"]
+[ext_resource type="Texture2D" uid="uid://2cr24n54g87" path="res://asset/layout/layout-test/layout test3 variant3.png" id="2_srjjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(1280, 169)
+
+[node name="Layouttest1" type="Node2D" unique_id=617165992]
+script = ExtResource("1_srjjl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=184054487]
+
+[node name="LayoutTest1" type="Sprite2D" parent="StaticBody2D" unique_id=91575012]
+position = Vector2(640, 360)
+texture = ExtResource("2_srjjl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1949090415]
+position = Vector2(640, 635.5)
+shape = SubResource("RectangleShape2D_4kxuq")

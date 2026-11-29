@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://baemcalto7ue4"]
+
+[ext_resource type="Script" uid="uid://qwmuxc31t8tw" path="res://scenes/ui_sound.gd" id="1_ds1ap"]
+[ext_resource type="AudioStream" uid="uid://cfvfp17mtkfok" path="res://audio/SFX/Click_Button.mp3" id="1_f7l02"]
+[ext_resource type="AudioStream" uid="uid://cxhn1626vtlgs" path="res://audio/SFX/Hover_Button.mp3" id="2_ds1ap"]
+
+[node name="Node" type="Node" unique_id=527571252]
+process_mode = 3
+script = ExtResource("1_ds1ap")
+
+[node name="ClickButton" type="AudioStreamPlayer" parent="." unique_id=1770836163]
+stream = ExtResource("1_f7l02")
+bus = &"SFX"
+
+[node name="HoverButton" type="AudioStreamPlayer" parent="." unique_id=1955771310]
+stream = ExtResource("2_ds1ap")
+bus = &"SFX"
