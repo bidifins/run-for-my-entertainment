@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2jcpe0gv437n"]
+
+[ext_resource type="Shader" uid="uid://spnlwatg6btm" path="res://scenes/playercolor.gdshader" id="1_gbe73"]
+
+[resource]
+shader = ExtResource("1_gbe73")
+shader_parameter/body_color = Color(1, 1, 1, 1)
+shader_parameter/legs_color = Color(1, 1, 1, 1)
+shader_parameter/head_color = Color(1, 1, 1, 1)
+shader_parameter/visor_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.6

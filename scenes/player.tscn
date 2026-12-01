@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://deao1xr3kvm3k"]
+
+[ext_resource type="Texture2D" uid="uid://ccxk312t1ucqb" path="res://asset/player-placeholder.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bldhuymxoo2ql" path="res://script/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://b6m7nlsc401yi" path="res://asset/player-asset/Player_Default.png" id="2_smehm"]
+[ext_resource type="Material" uid="uid://d2jcpe0gv437n" path="res://playercolor.tres" id="2_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://bh1gti6g8iud8" path="res://asset/player-asset/Player_Default2.png" id="3_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://btqfxst2yfs2r" path="res://asset/player-asset/Player_Default3.png" id="4_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://ct22y1i8pb1xv" path="res://asset/player-asset/Player_Default4.png" id="5_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://dht07viog5xxe" path="res://asset/player-asset/Player_Jump.png" id="6_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://dut5d4ippqgte" path="res://asset/player-asset/Player_Slide.png" id="7_jej6c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_smehm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ur7pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y4r1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d2wvv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kxuq"]
+radius = 25.0
+height = 104.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(107, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mm1bc"]
+size = Vector2(62, 123)
+
+[sub_resource type="Gradient" id="Gradient_mm1bc"]
+colors = PackedColorArray(0.6913491, 0.48539442, 0.28861398, 1, 0.37877354, 0.71965265, 0.25375932, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=164998233]
+script = ExtResource("1_onrkg")
+
+[node name="RunSprite" type="AnimatedSprite2D" parent="." unique_id=539378882]
+material = ExtResource("2_ur7pv")
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+frame_progress = 0.9799089
+
+[node name="JumpSprite" type="Sprite2D" parent="." unique_id=44246375]
+visible = false
+material = ExtResource("2_ur7pv")
+position = Vector2(4, 7)
+texture = ExtResource("6_3v2ag")
+
+[node name="SlideSprite" type="Sprite2D" parent="." unique_id=492448718]
+visible = false
+material = ExtResource("2_ur7pv")
+position = Vector2(2, 30)
+texture = ExtResource("7_jej6c")
+
+[node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=1813859046]
+visible = false
+position = Vector2(0, 7)
+shape = SubResource("CapsuleShape2D_4kxuq")
+
+[node name="SlidingHitbox" type="CollisionShape2D" parent="." unique_id=1434704190]
+visible = false
+position = Vector2(2.5, 42)
+shape = SubResource("RectangleShape2D_mti6b")
+disabled = true
+debug_color = Color(0.99679214, 0, 0.18878856, 0.41960785)
+
+[node name="SlidingIndicator" type="Sprite2D" parent="." unique_id=688261943]
+visible = false
+modulate = Color(0.63661027, 0, 0.18335885, 1)
+position = Vector2(0, 38.9375)
+scale = Vector2(0.25, 0.12658478)
+texture = ExtResource("1_4flbx")
+
+[node name="zaHurty" type="Area2D" parent="." unique_id=202588287]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="zaHurty" unique_id=1529066051]
+position = Vector2(4, 0.5)
+shape = SubResource("RectangleShape2D_mm1bc")
+
+[node name="DashTimer" type="Timer" parent="." unique_id=701463836]
+wait_time = 5.0
+one_shot = true
+
+[node name="SlidingParticle" type="CPUParticles2D" parent="." unique_id=1534080163]
+position = Vector2(-63, 53.999996)
+scale = Vector2(0.1, 0.1)
+emitting = false
+amount = 10
+speed_scale = 1.5
+randomness = 0.5
+gravity = Vector2(-550, 0)
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 10.0
+scale_amount_max = 25.0
+color = Color(0.26809624, 0.74042434, 0, 1)
+color_initial_ramp = SubResource("Gradient_mm1bc")
+
+[connection signal="area_entered" from="zaHurty" to="." method="_on_za_hurty_area_entered"]
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

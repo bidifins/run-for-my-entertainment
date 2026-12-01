@@ -1,0 +1,538 @@
+[gd_scene format=3 uid="uid://q6bimqtcwilh"]
+
+[ext_resource type="Script" uid="uid://b4k2hbyjwoo3t" path="res://script/main_menu.gd" id="1_8qtwp"]
+[ext_resource type="Texture2D" uid="uid://dopclpq8qiab4" path="res://asset/main menu asset/how to play button.png" id="2_jix8l"]
+[ext_resource type="Texture2D" uid="uid://c0j318764larr" path="res://asset/main menu asset/customize button.png" id="2_qe12f"]
+[ext_resource type="Texture2D" uid="uid://lf1xbok3en8o" path="res://asset/main menu asset/customize button1.png" id="3_8qtwp"]
+[ext_resource type="Script" uid="uid://twomltjyjlld" path="res://script/main_menu_ui.gd" id="3_8u0te"]
+[ext_resource type="Texture2D" uid="uid://c62opcdyvb56g" path="res://asset/main menu asset/main menu panel backgroud.png" id="3_ai24q"]
+[ext_resource type="Texture2D" uid="uid://nf74vmln58c7" path="res://asset/main menu asset/how to play button1.png" id="3_glbon"]
+[ext_resource type="Shader" uid="uid://d35y5b3ghsbs0" path="res://script/main_menu.gdshader" id="3_ka3nr"]
+[ext_resource type="Texture2D" uid="uid://c440cdu0lrvuj" path="res://asset/main menu asset/main_menu_oper.png" id="4_04soa"]
+[ext_resource type="Texture2D" uid="uid://cw5pv3xab0x1q" path="res://asset/main menu asset/credit button.png" id="6_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://cglll61bb4sis" path="res://asset/main menu asset/credit button1.png" id="7_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://dhobk4uyjhvb8" path="res://asset/main menu asset/deploy button.png" id="9_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://cptdp7k7r8186" path="res://asset/main menu asset/deploy button1.png" id="10_0k4wn"]
+[ext_resource type="Texture2D" uid="uid://c8m6duef4jx6g" path="res://asset/main menu asset/setting icon.png" id="11_g8g3n"]
+[ext_resource type="Texture2D" uid="uid://b42pg0dicbx76" path="res://asset/main menu asset/setting icon1.png" id="12_8u0te"]
+[ext_resource type="Texture2D" uid="uid://c4j6di1suaucb" path="res://asset/main menu asset/account icon.png" id="13_oiatc"]
+[ext_resource type="Texture2D" uid="uid://b5d3koegsroij" path="res://asset/main menu asset/account icon1.png" id="14_mg3m2"]
+[ext_resource type="Texture2D" uid="uid://bvak17hqrdff3" path="res://asset/main menu asset/leaderboard icon.png" id="15_ojb7r"]
+[ext_resource type="Texture2D" uid="uid://bkuek35uiqe5i" path="res://asset/main menu asset/leaderboard icon1.png" id="16_e5qqf"]
+[ext_resource type="Texture2D" uid="uid://d3f0qafsaf0ui" path="res://asset/main menu asset/Run-for-My.png" id="19_mg3m2"]
+[ext_resource type="Texture2D" uid="uid://ddun16q3ycxh2" path="res://asset/main menu asset/settings panel.png" id="19_ojb7r"]
+[ext_resource type="Script" uid="uid://bj3orsci06inr" path="res://script/setting_panel.gd" id="20_8uw0o"]
+[ext_resource type="Texture2D" uid="uid://c58ot256njub0" path="res://asset/main menu asset/credit panel.png" id="20_ojb7r"]
+[ext_resource type="Texture2D" uid="uid://d1pvm8idtjitb" path="res://asset/main menu asset/htp_panel1.png" id="21_e5qqf"]
+[ext_resource type="Texture2D" uid="uid://cg4yuxodi8hg3" path="res://asset/main menu asset/close_icon.png" id="21_ka3nr"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="21_ql5ya"]
+[ext_resource type="Texture2D" uid="uid://doc32hwo8ordf" path="res://asset/main menu asset/next_icon.png" id="26_imjy1"]
+[ext_resource type="Texture2D" uid="uid://bii314xojms36" path="res://asset/main menu asset/htp_asset1.png" id="27_u5051"]
+[ext_resource type="Texture2D" uid="uid://bxdr2shcmca3i" path="res://asset/main menu asset/htp_asset3.png" id="29_ai24q"]
+[ext_resource type="Texture2D" uid="uid://b7byew1ose8ab" path="res://asset/main menu asset/htp_asset4.png" id="30_qby1g"]
+[ext_resource type="Texture2D" uid="uid://cwki5qfooqd3q" path="res://asset/main menu asset/htp_asset2.png" id="31_v2sba"]
+[ext_resource type="AudioStream" uid="uid://bg4cw17mmftb1" path="res://asset/audio/Music/Battle Cats Music_Main Theme.mp3" id="32_04soa"]
+[ext_resource type="AudioStream" uid="uid://c7gphyx6ldeg7" path="res://asset/audio/SFX/DeploySound1.mp3" id="33_04soa"]
+[ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="34_u6vjd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("3_ka3nr")
+shader_parameter/color_a = Color(0.00028734058, 0.21567088, 0.70792735, 1)
+shader_parameter/color_b = Color(3.128499e-07, 0.1763646, 0.46866703, 1)
+shader_parameter/tiles = 12.0
+shader_parameter/direction = Vector2(0.05, 0.05)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oiatc"]
+texture = ExtResource("19_ojb7r")
+
+[sub_resource type="LabelSettings" id="LabelSettings_38lll"]
+font = ExtResource("21_ql5ya")
+font_size = 25
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ojb7r"]
+texture = ExtResource("20_ojb7r")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("21_ql5ya")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e5qqf"]
+texture = ExtResource("21_e5qqf")
+
+[sub_resource type="LabelSettings" id="LabelSettings_u5051"]
+font = ExtResource("21_ql5ya")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_v2sba"]
+font = ExtResource("21_ql5ya")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ai24q"]
+font = ExtResource("21_ql5ya")
+font_size = 25
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mti6b"]
+font = ExtResource("21_ql5ya")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main Menu" type="Node2D" unique_id=1191057894]
+script = ExtResource("1_8qtwp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=884842219]
+material = SubResource("ShaderMaterial_4kxuq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_right = 1333.0
+offset_bottom = 1295.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainMenuPanelBackgroud" type="Sprite2D" parent="." unique_id=435732645]
+modulate = Color(1, 0, 1, 0.39215687)
+position = Vector2(640, 360)
+texture = ExtResource("3_ai24q")
+
+[node name="MainMenuOper" type="Sprite2D" parent="." unique_id=1014648787]
+modulate = Color(1, 0, 1, 0.45490196)
+position = Vector2(372, 417)
+texture = ExtResource("4_04soa")
+
+[node name="RunForMy" type="Sprite2D" parent="." unique_id=1437049704]
+position = Vector2(414.99997, 148)
+scale = Vector2(1.5559441, 1.5559441)
+texture = ExtResource("19_mg3m2")
+
+[node name="UI" type="Control" parent="." unique_id=2006855831]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_8u0te")
+metadata/_edit_use_anchors_ = true
+
+[node name="Customize_button" type="TextureButton" parent="UI" unique_id=932847883]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 202.0
+offset_right = 1281.0
+offset_bottom = 341.0
+texture_normal = ExtResource("2_qe12f")
+texture_pressed = ExtResource("3_8qtwp")
+texture_hover = ExtResource("3_8qtwp")
+
+[node name="HTP_button" type="TextureButton" parent="UI" unique_id=2072952047]
+layout_mode = 0
+offset_left = 826.0
+offset_top = 34.0
+offset_right = 1282.0
+offset_bottom = 173.0
+texture_normal = ExtResource("2_jix8l")
+texture_pressed = ExtResource("3_glbon")
+texture_hover = ExtResource("3_glbon")
+
+[node name="Credit_button" type="TextureButton" parent="UI" unique_id=1268041810]
+layout_mode = 0
+offset_left = 825.0
+offset_top = 367.0
+offset_right = 1281.0
+offset_bottom = 506.0
+texture_normal = ExtResource("6_dy7ct")
+texture_pressed = ExtResource("7_0o4t1")
+texture_hover = ExtResource("7_0o4t1")
+
+[node name="Deploy_button" type="TextureButton" parent="UI" unique_id=2134913726]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 586.0
+offset_right = 789.0
+offset_bottom = 722.0
+texture_normal = ExtResource("9_0o4t1")
+texture_pressed = ExtResource("10_0k4wn")
+texture_hover = ExtResource("10_0k4wn")
+
+[node name="Setting_button" type="TextureButton" parent="UI" unique_id=119246803]
+layout_mode = 0
+offset_left = 827.0
+offset_top = 555.0
+offset_right = 941.0
+offset_bottom = 721.0
+texture_normal = ExtResource("11_g8g3n")
+texture_pressed = ExtResource("12_8u0te")
+texture_hover = ExtResource("12_8u0te")
+
+[node name="Account_button" type="TextureButton" parent="UI" unique_id=1658575498]
+layout_mode = 0
+offset_left = 968.0
+offset_top = 555.0
+offset_right = 1082.0
+offset_bottom = 721.0
+texture_normal = ExtResource("13_oiatc")
+texture_pressed = ExtResource("14_mg3m2")
+texture_hover = ExtResource("14_mg3m2")
+
+[node name="Leaderboard_button" type="TextureButton" parent="UI" unique_id=948843189]
+layout_mode = 0
+offset_left = 1108.0
+offset_top = 555.0
+offset_right = 1223.0
+offset_bottom = 721.0
+texture_normal = ExtResource("15_ojb7r")
+texture_pressed = ExtResource("16_e5qqf")
+texture_hover = ExtResource("16_e5qqf")
+
+[node name="Setting_panel" type="Panel" parent="UI" unique_id=1441535646]
+visible = false
+layout_mode = 0
+offset_top = 51.0
+offset_right = 1180.0
+offset_bottom = 671.0
+pivot_offset = Vector2(543, 330)
+theme_override_styles/panel = SubResource("StyleBoxTexture_oiatc")
+script = ExtResource("20_8uw0o")
+
+[node name="Setting_button_close" type="Button" parent="UI/Setting_panel" unique_id=977521429]
+layout_mode = 0
+offset_left = 1091.0
+offset_top = 27.0
+offset_right = 1146.0
+offset_bottom = 83.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="Music_Slider" type="HSlider" parent="UI/Setting_panel" unique_id=1552151910]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 157.0
+offset_right = 1132.0
+offset_bottom = 207.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="SFX_Slider" type="HSlider" parent="UI/Setting_panel" unique_id=864452998]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 257.0
+offset_right = 1132.0
+offset_bottom = 307.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="Label" type="Label" parent="UI/Setting_panel" unique_id=1448688746]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 127.0
+offset_right = 213.0
+offset_bottom = 165.0
+text = "Music"
+label_settings = SubResource("LabelSettings_38lll")
+
+[node name="Label2" type="Label" parent="UI/Setting_panel" unique_id=473998121]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 222.0
+offset_right = 213.0
+offset_bottom = 260.0
+text = "SFX"
+label_settings = SubResource("LabelSettings_38lll")
+
+[node name="Credit_panel" type="Panel" parent="UI" unique_id=768328841]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 48.0
+offset_right = 1280.0
+offset_bottom = 668.0
+pivot_offset = Vector2(543, 330)
+theme_override_styles/panel = SubResource("StyleBoxTexture_ojb7r")
+
+[node name="Credit_button_panel" type="Button" parent="UI/Credit_panel" unique_id=745977255]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 28.0
+offset_right = 1058.0
+offset_bottom = 84.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Credit_panel" unique_id=514417801]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 128.0
+offset_right = 1079.0
+offset_bottom = 608.0
+horizontal_scroll_mode = 0
+
+[node name="Label" type="Label" parent="UI/Credit_panel/ScrollContainer" unique_id=685194261]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " Sound Effect :
+ https://pixabay.com/
+
+ Music :
+ PONOS
+ Toby Fox"
+label_settings = SubResource("LabelSettings_4kxuq")
+autowrap_mode = 3
+
+[node name="HTP_panel" type="Panel" parent="UI" unique_id=1919531884]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1191.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+
+[node name="HTP_close_button" type="Button" parent="UI/HTP_panel" unique_id=1325796171]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 29.0
+offset_right = 1063.0
+offset_bottom = 85.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="Label" type="Label" parent="UI/HTP_panel" unique_id=881293202]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 127.0
+offset_right = 578.0
+offset_bottom = 588.0
+theme_override_font_sizes/font_size = 50
+text = "Congratulations, you have been
+chosen as our new entertainer!
+
+You have been provided with your very 
+own \"OPERARII\".
+
+This lil guy will help your way on the
+entertainment industry. hopefully."
+label_settings = SubResource("LabelSettings_u5051")
+
+[node name="htp_next1" type="Button" parent="UI/HTP_panel" unique_id=1724555765]
+layout_mode = 0
+offset_left = 995.0
+offset_top = 554.0
+offset_right = 1079.0
+offset_bottom = 609.0
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="HtpAsset1" type="Sprite2D" parent="UI/HTP_panel" unique_id=841354278]
+position = Vector2(788.50006, 356.93262)
+scale = Vector2(1.1938204, 1.1938204)
+texture = ExtResource("27_u5051")
+
+[node name="HTP_panel2" type="Panel" parent="UI" unique_id=1798262875]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1191.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+
+[node name="HTP_close_button" type="Button" parent="UI/HTP_panel2" unique_id=1441757198]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 26.0
+offset_right = 1065.0
+offset_bottom = 82.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="Label" type="Label" parent="UI/HTP_panel2" unique_id=1173150267]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 120.0
+offset_right = 619.0
+offset_bottom = 549.0
+theme_override_font_sizes/font_size = 50
+text = "Control :
+W or Up Arrow to jump
+D or Right Arrow to dash
+Doing a jump on the air allow you to 
+hover.
+
+Your \"OPERARII\" is fragile, they only
+have 3 Lifes, run out and they exploded!
+(they are fine dont worry)"
+label_settings = SubResource("LabelSettings_v2sba")
+
+[node name="htp_previous1" type="Button" parent="UI/HTP_panel2" unique_id=1034848229]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 609.0
+offset_right = 181.0
+offset_bottom = 664.0
+rotation = 3.1415927
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="HtpAsset2" type="Sprite2D" parent="UI/HTP_panel2" unique_id=635309790]
+position = Vector2(872, 333.99997)
+texture = ExtResource("31_v2sba")
+
+[node name="htp_next2" type="Button" parent="UI/HTP_panel2" unique_id=2129037823]
+layout_mode = 0
+offset_left = 996.0
+offset_top = 555.0
+offset_right = 1080.0
+offset_bottom = 610.0
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="HTP_panel3" type="Panel" parent="UI" unique_id=772355108]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1191.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+
+[node name="HTP_close_button" type="Button" parent="UI/HTP_panel3" unique_id=1486746861]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 26.0
+offset_right = 1065.0
+offset_bottom = 82.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="Label" type="Label" parent="UI/HTP_panel3" unique_id=165004478]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 117.0
+offset_right = 212.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 50
+text = "Survive by jumping over obstacle, 
+different stages and stuff, the more 
+you go the faster the stages is.
+
+Go as far as you can and gain score on
+how far you go. You also gain money
+depend on how many score you have
+that you can use to customise your
+\"OPERARII\".
+
+"
+label_settings = SubResource("LabelSettings_ai24q")
+
+[node name="htp_previous2" type="Button" parent="UI/HTP_panel3" unique_id=1882633630]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 609.0
+offset_right = 181.0
+offset_bottom = 664.0
+rotation = 3.1415927
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="htp_next3" type="Button" parent="UI/HTP_panel3" unique_id=573629822]
+layout_mode = 0
+offset_left = 995.0
+offset_top = 554.0
+offset_right = 1079.0
+offset_bottom = 609.0
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="HtpAsset3" type="Sprite2D" parent="UI/HTP_panel3" unique_id=1197134575]
+position = Vector2(793.0497, 329.74997)
+scale = Vector2(1.151226, 1.151226)
+texture = ExtResource("29_ai24q")
+
+[node name="HTP_panel4" type="Panel" parent="UI" unique_id=407260267]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1191.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+
+[node name="HTP_close_button" type="Button" parent="UI/HTP_panel4" unique_id=133779467]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 26.0
+offset_right = 1065.0
+offset_bottom = 82.0
+icon = ExtResource("21_ka3nr")
+flat = true
+
+[node name="htp_previous4" type="Button" parent="UI/HTP_panel4" unique_id=191875838]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 609.0
+offset_right = 181.0
+offset_bottom = 664.0
+rotation = 3.1415927
+icon = ExtResource("26_imjy1")
+flat = true
+
+[node name="HtpAsset4" type="Sprite2D" parent="UI/HTP_panel4" unique_id=1268826799]
+position = Vector2(555, 355)
+texture = ExtResource("30_qby1g")
+
+[node name="Label" type="Label" parent="UI/HTP_panel4" unique_id=201097597]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 125.0
+offset_right = 316.0
+offset_bottom = 362.0
+text = "That is all for the
+information.
+
+Good Luck there,
+The Entertainer!!!"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="BattleCatsMusicMainTheme" type="AudioStreamPlayer" parent="." unique_id=345860811]
+stream = ExtResource("32_04soa")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="DeploySound1" type="AudioStreamPlayer" parent="." unique_id=1349797744]
+stream = ExtResource("33_04soa")
+bus = &"SFX"
+
+[node name="DeploySound2" type="AudioStreamPlayer" parent="." unique_id=1645170845]
+stream = ExtResource("34_u6vjd")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="pressed" from="UI/Customize_button" to="." method="_on_customize_button_pressed"]
+[connection signal="pressed" from="UI/HTP_button" to="UI" method="_on_htp_button_pressed"]
+[connection signal="pressed" from="UI/Credit_button" to="UI" method="_on_credit_button_pressed"]
+[connection signal="pressed" from="UI/Deploy_button" to="." method="_on_deploy_button_pressed"]
+[connection signal="pressed" from="UI/Setting_button" to="UI" method="_on_setting_button_pressed"]
+[connection signal="pressed" from="UI/Setting_panel/Setting_button_close" to="UI" method="_on_setting_button_close_pressed"]
+[connection signal="pressed" from="UI/Credit_panel/Credit_button_panel" to="UI" method="_on_credit_button_panel_pressed"]
+[connection signal="pressed" from="UI/HTP_panel/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]
+[connection signal="pressed" from="UI/HTP_panel/htp_next1" to="UI" method="_on_htp_next_1_pressed"]
+[connection signal="pressed" from="UI/HTP_panel2/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]
+[connection signal="pressed" from="UI/HTP_panel2/htp_previous1" to="UI" method="_on_htp_previous_1_pressed"]
+[connection signal="pressed" from="UI/HTP_panel2/htp_next2" to="UI" method="_on_htp_next_2_pressed"]
+[connection signal="pressed" from="UI/HTP_panel3/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]
+[connection signal="pressed" from="UI/HTP_panel3/htp_previous2" to="UI" method="_on_htp_previous_2_pressed"]
+[connection signal="pressed" from="UI/HTP_panel3/htp_next3" to="UI" method="_on_htp_next_3_pressed"]
+[connection signal="pressed" from="UI/HTP_panel4/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]
+[connection signal="pressed" from="UI/HTP_panel4/htp_previous4" to="UI" method="_on_htp_previous_4_pressed"]

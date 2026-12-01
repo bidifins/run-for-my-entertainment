@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://8wjns6dtv44y"
 Settings="*uid://bx2ve5o4ibhqw"
 Transition="*uid://ddtq3fvy1excw"
 UISound="*uid://baemcalto7ue4"
+PlayerData="*uid://bm6t331ooxsu0"
 
 [display]
 

@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://cw7dc3xo7olwf"]
+
+[ext_resource type="Script" uid="uid://csplwlvi3t37t" path="res://scenes/customize.gd" id="1_le60e"]
+[ext_resource type="Shader" uid="uid://d35y5b3ghsbs0" path="res://script/main_menu.gdshader" id="1_vwjsg"]
+[ext_resource type="Texture2D" uid="uid://c62opcdyvb56g" path="res://asset/main menu asset/main menu panel backgroud.png" id="2_l7lh0"]
+[ext_resource type="Texture2D" uid="uid://dbyqm87keqf14" path="res://asset/customize asset/referemce.png" id="3_jyqg6"]
+[ext_resource type="Script" uid="uid://dmn5bxx1e7ont" path="res://scenes/Customize_UI.gd" id="4_o0d3n"]
+[ext_resource type="Texture2D" uid="uid://c68ns2djynee0" path="res://asset/customize asset/back_button.png" id="5_cjuar"]
+[ext_resource type="Texture2D" uid="uid://bu2l4gb1coxpu" path="res://asset/customize asset/back_button_hover.png" id="6_ld38f"]
+[ext_resource type="Texture2D" uid="uid://jeojrl662swd" path="res://asset/customize asset/visor_button.png" id="7_c76e5"]
+[ext_resource type="Texture2D" uid="uid://if1ll7bqwpr1" path="res://asset/customize asset/visor_button_hover.png" id="8_o0d3n"]
+[ext_resource type="Texture2D" uid="uid://7ce7p7aq0sop" path="res://asset/customize asset/head_button.png" id="9_mmkue"]
+[ext_resource type="Texture2D" uid="uid://cebgprcn6654a" path="res://asset/customize asset/head_button_hover.png" id="10_le60e"]
+[ext_resource type="Texture2D" uid="uid://bgqay0vg88avx" path="res://asset/customize asset/body_button.png" id="11_vqiwt"]
+[ext_resource type="Texture2D" uid="uid://cvju8k1pe7ih5" path="res://asset/customize asset/body_button_visor.png" id="12_ret2e"]
+[ext_resource type="Texture2D" uid="uid://3rjpfiv8orvg" path="res://asset/customize asset/legs_button.png" id="13_isqke"]
+[ext_resource type="Texture2D" uid="uid://ni5ajbrbsgsn" path="res://asset/customize asset/legs_button_hover.png" id="14_et45r"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="15_tmulb"]
+[ext_resource type="AudioStream" uid="uid://cryr374564e52" path="res://asset/audio/Music/Thousand Cafe Zukan.mp3" id="16_ubb0q"]
+[ext_resource type="PackedScene" uid="uid://d1vohrg6bjb4o" path="res://scenes/part_shop_panel.tscn" id="17_ret2e"]
+[ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="19_vqiwt"]
+[ext_resource type="Material" uid="uid://d2jcpe0gv437n" path="res://playercolor.tres" id="20_ret2e"]
+[ext_resource type="Texture2D" uid="uid://xwu03sdusrpj" path="res://asset/customize asset/custom_model.png" id="21_isqke"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3fc2"]
+shader = ExtResource("1_vwjsg")
+shader_parameter/color_a = Color(0.00028734058, 0.21567088, 0.70792735, 1)
+shader_parameter/color_b = Color(3.128499e-07, 0.1763646, 0.46866703, 1)
+shader_parameter/tiles = 12.0
+shader_parameter/direction = Vector2(0.05, 0.05)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("15_tmulb")
+font_size = 60
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Customize" type="Node2D" unique_id=1446083724]
+script = ExtResource("1_le60e")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1614690997]
+material = SubResource("ShaderMaterial_w3fc2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_right = 1333.0
+offset_bottom = 1295.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainMenuPanelBackgroud" type="Sprite2D" parent="." unique_id=1906788105]
+modulate = Color(1, 0, 1, 0.39215687)
+position = Vector2(640, 360)
+texture = ExtResource("2_l7lh0")
+
+[node name="Referemce" type="Sprite2D" parent="." unique_id=1504355933]
+visible = false
+modulate = Color(1, 1, 1, 0.2509804)
+position = Vector2(640, 360)
+texture = ExtResource("3_jyqg6")
+
+[node name="UI" type="Control" parent="." unique_id=1316328241]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_o0d3n")
+
+[node name="Back_Button" type="TextureButton" parent="UI" unique_id=2134324909]
+layout_mode = 0
+offset_left = 1146.0
+offset_right = 1258.0
+offset_bottom = 168.0
+texture_normal = ExtResource("5_cjuar")
+texture_pressed = ExtResource("6_ld38f")
+texture_hover = ExtResource("6_ld38f")
+
+[node name="Visor_Button" type="TextureButton" parent="UI" unique_id=1784478336]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 132.0
+offset_bottom = 168.0
+texture_normal = ExtResource("7_c76e5")
+texture_pressed = ExtResource("8_o0d3n")
+texture_hover = ExtResource("8_o0d3n")
+
+[node name="Head_Button" type="TextureButton" parent="UI" unique_id=1843763949]
+layout_mode = 0
+offset_left = 151.0
+offset_right = 263.0
+offset_bottom = 168.0
+texture_normal = ExtResource("9_mmkue")
+texture_pressed = ExtResource("10_le60e")
+texture_hover = ExtResource("10_le60e")
+
+[node name="Body_Button" type="TextureButton" parent="UI" unique_id=505735722]
+layout_mode = 0
+offset_left = 283.0
+offset_right = 395.0
+offset_bottom = 168.0
+texture_normal = ExtResource("11_vqiwt")
+texture_pressed = ExtResource("12_ret2e")
+texture_hover = ExtResource("12_ret2e")
+
+[node name="Legs_Button" type="TextureButton" parent="UI" unique_id=242367363]
+layout_mode = 0
+offset_left = 416.0
+offset_right = 528.0
+offset_bottom = 168.0
+texture_normal = ExtResource("13_isqke")
+texture_pressed = ExtResource("14_et45r")
+texture_hover = ExtResource("14_et45r")
+
+[node name="Money_Label" type="Label" parent="UI" unique_id=940749391]
+layout_mode = 0
+offset_left = 541.0
+offset_top = 89.0
+offset_right = 983.0
+offset_bottom = 178.0
+text = "$0"
+label_settings = SubResource("LabelSettings_4kxuq")
+horizontal_alignment = 2
+
+[node name="Visor_Panel" parent="UI" unique_id=1383079093 instance=ExtResource("17_ret2e")]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 175.0
+offset_right = 987.0
+offset_bottom = 750.0
+part = "visor"
+
+[node name="Head_Panel" parent="UI" unique_id=689952246 instance=ExtResource("17_ret2e")]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 175.0
+offset_right = 987.0
+offset_bottom = 750.0
+part = "head"
+
+[node name="Body_Panel" parent="UI" unique_id=1159750073 instance=ExtResource("17_ret2e")]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 175.0
+offset_right = 987.0
+offset_bottom = 750.0
+
+[node name="Legs_Panel" parent="UI" unique_id=295304455 instance=ExtResource("17_ret2e")]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 175.0
+offset_right = 987.0
+offset_bottom = 750.0
+part = "legs"
+
+[node name="ThousandCafeZukan" type="AudioStreamPlayer" parent="." unique_id=1988174646]
+stream = ExtResource("16_ubb0q")
+volume_db = 2.5
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="DeploySound2" type="AudioStreamPlayer" parent="." unique_id=1336006617]
+stream = ExtResource("19_vqiwt")
+autoplay = true
+bus = &"SFX"
+
+[node name="CustomModel" type="Sprite2D" parent="." unique_id=139161740]
+material = ExtResource("20_ret2e")
+position = Vector2(1125.3125, 448.18704)
+scale = Vector2(0.358916, 0.35891598)
+texture = ExtResource("21_isqke")
+
+[connection signal="pressed" from="UI/Back_Button" to="." method="_on_back_button_pressed"]

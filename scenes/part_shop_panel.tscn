@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d1vohrg6bjb4o"]
+
+[ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="1_y502a"]
+[ext_resource type="Script" uid="uid://balpi5meiisty" path="res://script/part_shop_panel.gd" id="2_1m1mo"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="2_26lco"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mti6b"]
+texture = ExtResource("1_y502a")
+
+[sub_resource type="LabelSettings" id="LabelSettings_mti6b"]
+font = ExtResource("2_26lco")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Shop_Panel" type="Panel" unique_id=1383079093]
+offset_right = 972.0
+offset_bottom = 575.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_mti6b")
+script = ExtResource("2_1m1mo")
+
+[node name="Label" type="Label" parent="." unique_id=1591117214]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 26.0
+offset_right = 119.0
+offset_bottom = 71.0
+text = "Label"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1076393936]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 111.0
+offset_right = 937.0
+offset_bottom = 522.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1534491294]
+layout_mode = 2
+columns = 3
