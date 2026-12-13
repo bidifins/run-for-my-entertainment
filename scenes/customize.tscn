@@ -19,7 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://cryr374564e52" path="res://asset/audio/Music/Thousand Cafe Zukan.mp3" id="16_ubb0q"]
 [ext_resource type="PackedScene" uid="uid://d1vohrg6bjb4o" path="res://scenes/part_shop_panel.tscn" id="17_ret2e"]
 [ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="19_vqiwt"]
-[ext_resource type="Material" uid="uid://d2jcpe0gv437n" path="res://playercolor.tres" id="20_ret2e"]
+[ext_resource type="Material" uid="uid://d2jcpe0gv437n" path="res://asset/playercolor.tres" id="20_ret2e"]
 [ext_resource type="Texture2D" uid="uid://xwu03sdusrpj" path="res://asset/customize asset/custom_model.png" id="21_isqke"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w3fc2"]
@@ -169,6 +169,12 @@ parameters/looping = true
 stream = ExtResource("19_vqiwt")
 autoplay = true
 bus = &"SFX"
+
+[node name="CustomModel2" type="Sprite2D" parent="." unique_id=819933072]
+modulate = Color(0, 0, 0, 0.39607844)
+position = Vector2(1131, 454)
+scale = Vector2(0.358916, 0.35891598)
+texture = ExtResource("21_isqke")
 
 [node name="CustomModel" type="Sprite2D" parent="." unique_id=139161740]
 material = ExtResource("20_ret2e")

@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bkvrg5x0p3hn4" path="res://addons/talo/samples/authentication/scripts/login.gd" id="1_enqms"]
 [ext_resource type="Theme" uid="uid://ce2uyi827vc5x" path="res://addons/talo/samples/authentication/assets/theme.tres" id="2_77km8"]
+[ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="2_fimja"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="4_u7j5m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f2ax8"]
+font = ExtResource("4_u7j5m")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Login" type="Node2D" unique_id=17406197]
 script = ExtResource("1_enqms")
@@ -12,20 +20,30 @@ anchors_preset = 0
 offset_right = 1080.0
 offset_bottom = 720.0
 
-[node name="Background" type="ColorRect" parent="UI" unique_id=2056954937]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.121569, 0.160784, 0.215686, 1)
+[node name="Panel" type="Sprite2D" parent="UI" unique_id=1546677457]
+position = Vector2(581, 384)
+texture = ExtResource("2_fimja")
+
+[node name="Title" type="Label" parent="UI" unique_id=167974943]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 85.0
+offset_right = 1065.0
+offset_bottom = 130.0
+size_flags_vertical = 0
+theme = ExtResource("2_77km8")
+text = "Login"
+label_settings = SubResource("LabelSettings_f2ax8")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1345016813]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 79.0
+offset_right = 45.0
+offset_bottom = 79.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 40
@@ -37,13 +55,6 @@ theme_override_constants/margin_bottom = 40
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 24
-
-[node name="Title" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=167974943]
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("2_77km8")
-text = "Login"
-horizontal_alignment = 1
 
 [node name="Username" type="TextEdit" parent="UI/MarginContainer/VBoxContainer" unique_id=1922730825]
 unique_name_in_owner = true

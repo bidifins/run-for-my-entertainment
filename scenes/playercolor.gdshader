@@ -21,5 +21,5 @@ void fragment() {
 		rgb = visor_color.rgb;
 	}
 
-	COLOR = vec4(rgb, tex.a);
+	COLOR = vec4(rgb, tex.a * COLOR.a);
 }

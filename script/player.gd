@@ -5,10 +5,25 @@ extends CharacterBody2D
 const JUMP_POWER = -1250.0
 const GRAVITY_FALL = 2500.0
 const GRAVITY_FASTFALL = 20000.0
-const HOP_CUTOFF = 0.6  #reminder, lower = shorter hop when you release jump early
+const HOP_CUTOFF = 0.6 #reminder, lower = shorter hop when you release jump early
 const DASH_COOLDOWN = 2
 const DASH_DURATION = 0.25
 const GOD_DURATION = 2
+const DOUBLE_JUMP_POWER = JUMP_POWER * 0.5
+const HOVER_MAX_TIME = 0.5
+const HOVER_GRAVITY_SCALE = 0.2
+var hovering = false:
+	set(value):
+		if hovering == value:
+			return
+		hovering = value
+		hover_particle.emitting = value
+		if value:
+			$PlayerHover.play()
+		else:
+			$PlayerHover.stop()
+var hover_left = 0.0
+const LAND_MIN_SPEED = 600.0
 
 #visual stuff here
 @onready var RunSprite = $RunSprite
@@ -17,6 +32,10 @@ const GOD_DURATION = 2
 @onready var stand_hitbox = $StandingHitbox
 @onready var slide_hitbox = $SlidingHitbox
 @onready var slide_particle = $SlidingParticle
+@onready var hover_particle = $HoverParticle
+@onready var hurt_stand = $zaHurty/StandHurtShape
+@onready var hurt_slide = $zaHurty/SlideHurtShape
+const BLINK_TIME = 0.125
 
 #timer
 @onready var dash_timer = $DashTimer
@@ -26,28 +45,54 @@ var gravity = GRAVITY_FALL
 var is_sliding = false
 var can_dash = true
 var invincible = false
+var lock_x = 0
 
 func _ready() -> void:
+	lock_x = position.x
 	apply_colors()
 	PlayerData.colors_changed.connect(apply_colors)
 
 func _physics_process(delta: float) -> void:
+	var was_on_floor = is_on_floor()
 	_apply_gravity(delta)
 	_handle_jump()
 	_handle_slide()
 	_handle_dash()
 	_update_animation()
+	var fall_speed = velocity.y
 	move_and_slide()
+	position.x = lock_x
+	velocity.x = 0
+	if is_on_floor() and not was_on_floor and fall_speed > LAND_MIN_SPEED:
+		$PlayerLand.play()
 
 func _apply_gravity(delta: float) -> void:
 	if is_on_floor():
 		gravity = GRAVITY_FALL
-	else:
-		velocity.y += gravity * delta
+		hovering = false
+		return
+
+	var g = gravity
+	if hovering:
+		if Input.is_action_pressed("jump") and hover_left > 0.0:
+			hover_left -= delta
+			g *= HOVER_GRAVITY_SCALE
+		else:
+			hovering = false
+	velocity.y += g * delta
 
 func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_POWER
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_POWER
+			$PlayerJump.play()
+		elif game.doublejump_count > 0:
+			game.doublejump_count -= 1
+			velocity.y = DOUBLE_JUMP_POWER
+			gravity = GRAVITY_FALL
+			hovering = true
+			hover_left = HOVER_MAX_TIME
+			$PlayerJump.play()
 	elif Input.is_action_just_released("jump") and velocity.y < 0:
 		velocity.y *= HOP_CUTOFF
 
@@ -64,6 +109,7 @@ func _handle_dash() -> void:
 		can_dash = false
 		game.dash_count -= 1
 		game.dash_bonus_active = true
+		$PlayerDash.play()
 		dash_timer.start(DASH_DURATION)
 
 func _update_animation() -> void:
@@ -87,7 +133,13 @@ func _set_sliding(value: bool) -> void:
 	is_sliding = value
 	stand_hitbox.disabled = value
 	slide_hitbox.disabled = not value
+	hurt_stand.disabled = value
+	hurt_slide.disabled = not value
 	slide_particle.emitting = value
+	if value:
+		$PlayerSlide.play()
+	else:
+		$PlayerSlide.stop()
 
 func _on_dash_timer_timeout() -> void:
 	game.dash_bonus_active = false
@@ -105,12 +157,14 @@ func _take_hit() -> void:
 	invincible = true
 	game.lose_life()
 
-	#var tween := create_tween().set_loops(6)
-	#tween.tween_property(sprite, "modulate:a", 0.3, 0.125)
-	#tween.tween_property(sprite, "modulate:a", 1.0, 0.125)
+	var loops = int(GOD_DURATION / (BLINK_TIME * 2.0))
+	var tween = create_tween().set_loops(loops)
+	tween.tween_property(self, "modulate:a", 0.3, BLINK_TIME)
+	tween.tween_property(self, "modulate:a", 1.0, BLINK_TIME)
 
 	await get_tree().create_timer(GOD_DURATION).timeout
-	#sprite.modulate.a = 1.0
+	tween.kill()
+	modulate.a = 1.0
 	invincible = false
 
 func apply_colors() -> void:

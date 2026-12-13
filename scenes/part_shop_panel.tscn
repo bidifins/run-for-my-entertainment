@@ -31,10 +31,10 @@ label_settings = SubResource("LabelSettings_mti6b")
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1076393936]
 layout_mode = 0
 offset_left = 37.0
-offset_top = 111.0
-offset_right = 937.0
+offset_top = 119.0
+offset_right = 959.0
 offset_bottom = 522.0
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1534491294]
 layout_mode = 2
-columns = 3
+columns = 5

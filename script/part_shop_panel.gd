@@ -7,8 +7,17 @@ signal purchase_failed
 @onready var grid: GridContainer = $ScrollContainer/GridContainer
 @onready var title: Label = $Label
 
+const GAP = 16
+const OUTLINE = 3
+const EQUIPPED_OUTLINE = 5
+const EQUIPPED_COLOR = Color("#ffd60a")
+const FONT = preload("res://asset/FingerPaint-Regular.ttf")
+const FONT_SIZE = 20
+
 func _ready() -> void:
 	title.text = part.capitalize()
+	grid.add_theme_constant_override("h_separation", GAP)
+	grid.add_theme_constant_override("v_separation", GAP)
 	PlayerData.money_changed.connect(func(_m): _refresh())
 	PlayerData.colors_changed.connect(_refresh)
 	_refresh()
@@ -25,8 +34,9 @@ func _make_item_button(id: String) -> Button:
 	var item: Dictionary = ShopCatalog.COLORS[id]
 	var color := Color(item["color"])
 
+	var is_equipped := PlayerData.get_part_color_id(part) == id
 	var status: String
-	if PlayerData.get_part_color_id(part) == id:
+	if is_equipped:
 		status = "Equipped"
 	elif PlayerData.owns_color(part, id):
 		status = "Owned"
@@ -34,19 +44,35 @@ func _make_item_button(id: String) -> Button:
 		status = "$" + str(item["price"])
 
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(120, 90)
+	b.custom_minimum_size = Vector2(155, 120)
 	b.text = item["name"] + "\n" + status
 	b.pressed.connect(_on_item_pressed.bind(id))
 
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = color
-	sb.set_corner_radius_all(8)
-	for state in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(state, sb)
+	var border_color := EQUIPPED_COLOR if is_equipped else color.darkened(0.45)
+	var border_width := EQUIPPED_OUTLINE if is_equipped else OUTLINE
+
+	var normal := _make_style(color, border_color, border_width)
+	var hover := _make_style(color.lightened(0.15), border_color, border_width)
+	var pressed := _make_style(color.darkened(0.15), border_color, border_width)
+
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_stylebox_override("focus", normal)
+	b.add_theme_font_override("font", FONT)
+
 	var text_color := Color.BLACK if color.get_luminance() > 0.5 else Color.WHITE
-	for key in ["font_color", "font_hover_color", "font_pressed_color"]:
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(key, text_color)
 	return b
+
+func _make_style(fill: Color, border: Color, width: int) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fill
+	sb.border_color = border
+	sb.set_border_width_all(width)
+	sb.set_corner_radius_all(10)
+	return sb
 
 func _on_item_pressed(id: String) -> void:
 	if not PlayerData.owns_color(part, id):

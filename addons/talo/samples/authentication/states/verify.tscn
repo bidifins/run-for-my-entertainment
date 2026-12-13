@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dv6o0q01wov2o"]
 
 [ext_resource type="Script" uid="uid://djje4dcxkijj3" path="res://addons/talo/samples/authentication/scripts/verify.gd" id="1_idjpk"]
+[ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="2_1pij6"]
 [ext_resource type="Theme" uid="uid://ce2uyi827vc5x" path="res://addons/talo/samples/authentication/assets/theme.tres" id="2_8uapl"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="4_ninos"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f2ax8"]
+font = ExtResource("4_ninos")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Verify" type="Node2D" unique_id=1267061117]
 script = ExtResource("1_idjpk")
@@ -12,20 +20,19 @@ anchors_preset = 0
 offset_right = 1080.0
 offset_bottom = 720.0
 
-[node name="Background" type="ColorRect" parent="UI" unique_id=189082680]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.121569, 0.160784, 0.215686, 1)
+[node name="Panel" type="Sprite2D" parent="UI" unique_id=1502563044]
+position = Vector2(581, 384)
+texture = ExtResource("2_1pij6")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=693747687]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 41.0
+offset_top = 61.0
+offset_right = 41.0
+offset_bottom = 61.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 40
@@ -43,6 +50,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("2_8uapl")
 text = "Verify"
+label_settings = SubResource("LabelSettings_f2ax8")
 horizontal_alignment = 1
 
 [node name="Code" type="TextEdit" parent="UI/MarginContainer/VBoxContainer" unique_id=456415035]

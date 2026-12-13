@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dq436c7joxxiw"]
+
+[ext_resource type="Texture2D" uid="uid://bnuh57ualvm0r" path="res://asset/level asset/Spike.png" id="1_352lh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(80, 62)
+
+[node name="Spikes" type="Node2D" unique_id=1740495631]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1374139332]
+texture = ExtResource("1_352lh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=442326271 groups=["hazard"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1468590101]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_4kxuq")
+debug_color = Color(0.7, 0, 0, 0.41960785)

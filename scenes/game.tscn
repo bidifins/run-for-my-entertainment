@@ -2,51 +2,209 @@
 
 [ext_resource type="Script" uid="uid://d07pawpmbci6p" path="res://script/game.gd" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://deao1xr3kvm3k" path="res://scenes/player.tscn" id="2_e2o6t"]
-[ext_resource type="PackedScene" uid="uid://bmx1mb6goadlk" path="res://scenes/layout/layout-test/scene/layouttest1.tscn" id="2_eow3j"]
-[ext_resource type="PackedScene" uid="uid://cycehat5ac714" path="res://scenes/layout/layout-test/scene/layouttest2.tscn" id="3_j5wjh"]
-[ext_resource type="PackedScene" uid="uid://cuvhsed7180ut" path="res://scenes/layout/layout-test/scene/layouttest1variant2.tscn" id="3_lc2xo"]
-[ext_resource type="PackedScene" uid="uid://bi3lm2oanxijd" path="res://scenes/layout/layout-test/scene/layouttest1variant3.tscn" id="4_215e1"]
-[ext_resource type="Texture2D" uid="uid://coqj847s60yi4" path="res://asset/background.png" id="4_eow3j"]
-[ext_resource type="PackedScene" uid="uid://tudnrm2dg8nn" path="res://scenes/layout/layout-test/scene/layouttest3.tscn" id="4_vef74"]
-[ext_resource type="PackedScene" uid="uid://cke5hkk4hu1tk" path="res://scenes/layout/layout-test/scene/layouttest2variant2.tscn" id="6_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://cu76jakxk4mas" path="res://scenes/layout/Layout1.tscn" id="2_suyxu"]
+[ext_resource type="PackedScene" uid="uid://ce05twg52ekha" path="res://scenes/layout/Layout2.tscn" id="3_sgl2t"]
+[ext_resource type="PackedScene" uid="uid://b603jv1ne1lsv" path="res://scenes/layout/Layout4.tscn" id="4_e1j6l"]
+[ext_resource type="PackedScene" uid="uid://dbqvw1fvsvihc" path="res://scenes/layout/Layout3.tscn" id="4_qouja"]
+[ext_resource type="PackedScene" uid="uid://dm7gripyyi4o8" path="res://scenes/layout/Layout5.tscn" id="5_pl11u"]
+[ext_resource type="PackedScene" uid="uid://eid55f56pwiw" path="res://scenes/layout/Layout6.tscn" id="6_bhx41"]
 [ext_resource type="AudioStream" uid="uid://br0x3oh3l148l" path="res://asset/audio/Music/Battle Cats Music_ Battle Theme #1 Default 4.mp3" id="6_ryrav"]
-[ext_resource type="PackedScene" uid="uid://d2qo68w22jsjg" path="res://scenes/layout/layout-test/scene/layouttest2variant3.tscn" id="7_80cx4"]
-[ext_resource type="PackedScene" uid="uid://dft5nyy875m0n" path="res://scenes/layout/layout-test/scene/layouttest3variant2.tscn" id="9_e8heu"]
-[ext_resource type="PackedScene" uid="uid://dpjfkydw5l5tq" path="res://scenes/layout/layout-test/scene/layouttest3variant3.tscn" id="10_rvswv"]
+[ext_resource type="Texture2D" uid="uid://cd17xx6caesm4" path="res://asset/level asset/Background.png" id="9_dinhu"]
+[ext_resource type="Texture2D" uid="uid://cd0r8fdak0eg6" path="res://asset/player-asset/explosion.png" id="10_qouja"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="12_kvuet"]
+[ext_resource type="Texture2D" uid="uid://dkb2vr7d5dta8" path="res://asset/player-asset/Health_bar_Ahh_Almost_Almost.png" id="13_pl11u"]
 [ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="14_215e1"]
+[ext_resource type="Texture2D" uid="uid://d28gk71re6lsu" path="res://asset/player-asset/Health_bar_Empty.png" id="14_bhx41"]
+[ext_resource type="Texture2D" uid="uid://bxov6plfqevk4" path="res://asset/player-asset/Health_bar_Half.png" id="15_qnb83"]
+[ext_resource type="Texture2D" uid="uid://b6oqrv15xa2e3" path="res://asset/player-asset/Health_bar_Full.png" id="16_sww3w"]
+[ext_resource type="Texture2D" uid="uid://cj3qsye5hxgup" path="res://asset/player-asset/Dash_Empty.png" id="17_suyxu"]
+[ext_resource type="Texture2D" uid="uid://prktaroeei0y" path="res://asset/player-asset/Dash_Half.png" id="18_sgl2t"]
+[ext_resource type="Texture2D" uid="uid://qlqmmeh432tx" path="res://asset/player-asset/Dash_Quarter_Full.png" id="19_qouja"]
+[ext_resource type="Texture2D" uid="uid://ks1ixmnixwxf" path="res://asset/player-asset/Dash_Full.png" id="20_wljb1"]
+[ext_resource type="Texture2D" uid="uid://cgcoo3l2xf5ef" path="res://asset/player-asset/Hover_Empty.png" id="21_v2yb1"]
+[ext_resource type="Texture2D" uid="uid://cpknaxmxcfwl8" path="res://asset/player-asset/Hover_Quarter.png" id="22_js0lu"]
+[ext_resource type="Texture2D" uid="uid://dj0wnpeym1j2e" path="res://asset/player-asset/Hover_Half.png" id="23_gxtfn"]
+[ext_resource type="Texture2D" uid="uid://c4vinwtbhiipl" path="res://asset/player-asset/Pause_Button.png" id="23_suyxu"]
+[ext_resource type="Script" uid="uid://dgpevogvyiqdo" path="res://scenes/pause_button.gd" id="24_sgl2t"]
+[ext_resource type="Texture2D" uid="uid://c5nxk2k3bs6by" path="res://asset/player-asset/Hover_Full.png" id="24_twgab"]
+[ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="25_qnb83"]
+[ext_resource type="Script" uid="uid://ipk0m7aiw1fl" path="res://script/gameover_panel.gd" id="27_js0lu"]
+[ext_resource type="AudioStream" uid="uid://c77c5gh64c0bs" path="res://asset/audio/SFX/Player_Hurt.mp3" id="27_qnb83"]
+[ext_resource type="Texture2D" uid="uid://2tn2wyyy5qwp" path="res://asset/player-asset/Retry_Button.png" id="27_v2yb1"]
+[ext_resource type="Texture2D" uid="uid://dhb8bjcnboas2" path="res://asset/player-asset/Main Menu.png" id="28_js0lu"]
+[ext_resource type="AudioStream" uid="uid://cewlfgg4xmx44" path="res://asset/audio/SFX/Player_Death.mp3" id="28_wljb1"]
+[ext_resource type="Texture2D" uid="uid://qj34tbcno7p8" path="res://asset/player-asset/Submit.png" id="29_gxtfn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+font = ExtResource("12_kvuet")
 font_size = 36
+outline_size = 26
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_bhx41")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_pl11u")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_qnb83")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_sww3w")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mm1bc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_suyxu")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_sgl2t")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_qouja")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_wljb1")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mti6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_v2yb1")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_js0lu")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_gxtfn")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_twgab")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qwqyf"]
+font = ExtResource("12_kvuet")
+font_size = 50
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ip0br"]
+texture = ExtResource("25_qnb83")
+
+[sub_resource type="LabelSettings" id="LabelSettings_mti6b"]
+font = ExtResource("12_kvuet")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6vnta"]
+font = ExtResource("12_kvuet")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=2063791978]
 script = ExtResource("1_feb5d")
-layout_1 = Array[PackedScene]([ExtResource("2_eow3j"), ExtResource("3_lc2xo"), ExtResource("4_215e1")])
-layout_2 = Array[PackedScene]([ExtResource("3_j5wjh"), ExtResource("6_7sc4i"), ExtResource("7_80cx4")])
-layout_3 = Array[PackedScene]([ExtResource("4_vef74"), ExtResource("9_e8heu"), ExtResource("10_rvswv")])
+layouts = Array[PackedScene]([ExtResource("3_sgl2t"), ExtResource("4_qouja"), ExtResource("4_e1j6l"), ExtResource("5_pl11u"), ExtResource("6_bhx41")])
+start_chunk = ExtResource("2_suyxu")
 score_per_layout = 1000
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=513834706]
-scroll_scale = Vector2(-0.5, -0.5)
 scroll_offset = Vector2(640, 360)
 repeat_size = Vector2(1280, 0)
 autoscroll = Vector2(300, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=371008341]
-texture = ExtResource("4_eow3j")
+position = Vector2(0, -43)
+texture = ExtResource("9_dinhu")
+
+[node name="Explosion" type="Sprite2D" parent="." unique_id=2111756791]
+visible = false
+position = Vector2(181, 484)
+scale = Vector2(0.47314453, 0.41894534)
+texture = ExtResource("10_qouja")
 
 [node name="Player" parent="." unique_id=164998233 instance=ExtResource("2_e2o6t")]
 position = Vector2(178, 489)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=89884122]
 
+[node name="DashTimer" type="Timer" parent="." unique_id=1539122218]
+wait_time = 10.0
+one_shot = true
+
 [node name="ScoreTimer" type="Timer" parent="." unique_id=2108058211]
 wait_time = 0.1
 autostart = true
 
-[node name="BattleCatsMusicBattleTheme#1Default4" type="AudioStreamPlayer2D" parent="." unique_id=137576017]
-position = Vector2(-157, 206)
-stream = ExtResource("6_ryrav")
+[node name="DoubleJumpTimer" type="Timer" parent="." unique_id=1417402885]
+wait_time = 10.0
+one_shot = true
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1677414710]
 
@@ -58,14 +216,17 @@ offset_bottom = 40.0
 
 [node name="ScoreLabel" type="Label" parent="UI" unique_id=2128150975]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 27.0
-offset_right = 180.0
-offset_bottom = 77.0
+offset_left = 490.0
+offset_top = 112.0
+offset_right = 1250.0
+offset_bottom = 166.0
+pivot_offset = Vector2(610, 96)
 text = "Score : 0"
 label_settings = SubResource("LabelSettings_4kxuq")
+horizontal_alignment = 2
 
 [node name="LivesLabel" type="Label" parent="UI" unique_id=1393172089]
+visible = false
 layout_mode = 0
 offset_left = 39.0
 offset_top = 157.0
@@ -75,6 +236,7 @@ text = "Lives : "
 label_settings = SubResource("LabelSettings_4kxuq")
 
 [node name="DashCountLabel" type="Label" parent="UI" unique_id=1656245677]
+visible = false
 layout_mode = 0
 offset_left = 35.0
 offset_top = 233.0
@@ -84,23 +246,182 @@ text = "Dash : "
 label_settings = SubResource("LabelSettings_4kxuq")
 
 [node name="devspeedtimer" type="Label" parent="UI" unique_id=2010911074]
+visible = false
 layout_mode = 0
-offset_left = 35.0
-offset_top = 88.0
-offset_right = 434.0
-offset_bottom = 138.0
+offset_left = 817.0
+offset_top = 93.0
+offset_right = 1248.0
+offset_bottom = 147.0
 text = "Current block speed : 0"
 label_settings = SubResource("LabelSettings_4kxuq")
 
-[node name="DeploySound2" type="AudioStreamPlayer" parent="." unique_id=1787043928]
-stream = ExtResource("14_215e1")
-autoplay = true
+[node name="Healthbar" type="AnimatedSprite2D" parent="UI" unique_id=1739270128]
+position = Vector2(148, 76)
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"3"
+
+[node name="Dashbar" type="AnimatedSprite2D" parent="UI" unique_id=589753572]
+position = Vector2(150, 181)
+sprite_frames = SubResource("SpriteFrames_mm1bc")
+animation = &"3"
+
+[node name="Hoverbar" type="AnimatedSprite2D" parent="UI" unique_id=348172083]
+position = Vector2(61, 177)
+sprite_frames = SubResource("SpriteFrames_mti6b")
+animation = &"3"
+
+[node name="Pause_Panel" type="Panel" parent="UI" unique_id=492251914]
+visible = false
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="PausedLabel" type="Label" parent="UI/Pause_Panel" unique_id=145019295]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 320.0
+offset_right = 739.0
+offset_bottom = 394.0
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_qwqyf")
+horizontal_alignment = 1
+
+[node name="Pause_Button" type="Button" parent="UI" unique_id=1403913018 node_paths=PackedStringArray("pause_panel", "paused_label")]
+process_mode = 3
+layout_mode = 0
+offset_left = 1160.0
+offset_top = 20.0
+offset_right = 1256.0
+offset_bottom = 105.0
+focus_mode = 0
+icon = ExtResource("23_suyxu")
+flat = true
+script = ExtResource("24_sgl2t")
+pause_panel = NodePath("../Pause_Panel")
+paused_label = NodePath("../Pause_Panel/PausedLabel")
+
+[node name="Gameover_Panel" type="Panel" parent="UI" unique_id=1648526899]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 1191.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ip0br")
+script = ExtResource("27_js0lu")
+
+[node name="Title" type="Label" parent="UI/Gameover_Panel" unique_id=2130372965]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 32.0
+offset_right = 211.0
+offset_bottom = 77.0
+text = "Gameover!"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="Current_score_label" type="Label" parent="UI/Gameover_Panel" unique_id=549333586]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 130.0
+offset_right = 218.0
+offset_bottom = 175.0
+text = "Current Run Score : 100.000"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="Money_gained_label" type="Label" parent="UI/Gameover_Panel" unique_id=78104075]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 180.0
+offset_right = 473.0
+offset_bottom = 225.0
+text = "Money Gained : $100.000"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="Highscore_label" type="Label" parent="UI/Gameover_Panel" unique_id=392253596]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 232.0
+offset_right = 473.0
+offset_bottom = 277.0
+text = "Your Highscore : 99.000 (BEATEN, NEW HIGHSCORE!)"
+label_settings = SubResource("LabelSettings_mti6b")
+
+[node name="Retry_Button" type="Button" parent="UI/Gameover_Panel" unique_id=342737128]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 540.0
+offset_right = 158.0
+offset_bottom = 601.0
+icon = ExtResource("27_v2yb1")
+flat = true
+
+[node name="MainMenu_Button" type="Button" parent="UI/Gameover_Panel" unique_id=896356264]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 535.0
+offset_right = 1060.0
+offset_bottom = 596.0
+icon = ExtResource("28_js0lu")
+flat = true
+
+[node name="Score_Submit_Panel" type="Panel" parent="UI/Gameover_Panel" unique_id=2020009249]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 108.0
+offset_right = 1077.0
+offset_bottom = 532.0
+
+[node name="Leaderboard_confirmation_label" type="Label" parent="UI/Gameover_Panel/Score_Submit_Panel" unique_id=1871012614]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 177.0
+offset_right = 1032.0
+offset_bottom = 270.0
+text = "Your currently logged in as \"TEST\". Would you like to submit
+your current highscore to the leaderboard?"
+label_settings = SubResource("LabelSettings_mti6b")
+autowrap_mode = 3
+
+[node name="Submit_Button" type="Button" parent="UI/Gameover_Panel/Score_Submit_Panel" unique_id=1310985832]
+layout_mode = 0
+offset_left = 847.0
+offset_top = 366.0
+offset_right = 1008.0
+offset_bottom = 427.0
+icon = ExtResource("29_gxtfn")
+flat = true
+
+[node name="Submitted_Label" type="Label" parent="UI/Gameover_Panel/Score_Submit_Panel" unique_id=993211499]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 374.0
+offset_right = 1033.0
+offset_bottom = 419.0
+text = "Submitted!"
+label_settings = SubResource("LabelSettings_6vnta")
+
+[node name="Sound" type="Node" parent="." unique_id=496051169]
+
+[node name="PlayerDeath" type="AudioStreamPlayer" parent="Sound" unique_id=1752941135]
+stream = ExtResource("28_wljb1")
 bus = &"SFX"
 
-[node name="BattleCatsMusicBattleTheme#1Default5" type="AudioStreamPlayer" parent="." unique_id=1200375875]
+[node name="BattleCatsMusicBattleTheme#1Default5" type="AudioStreamPlayer" parent="Sound" unique_id=1200375875]
 stream = ExtResource("6_ryrav")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
 
+[node name="DeploySound2" type="AudioStreamPlayer" parent="Sound" unique_id=1787043928]
+stream = ExtResource("14_215e1")
+autoplay = true
+bus = &"SFX"
+
+[node name="PlayerHurt" type="AudioStreamPlayer" parent="Sound" unique_id=1218489248]
+stream = ExtResource("27_qnb83")
+bus = &"SFX"
+
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="DoubleJumpTimer" to="." method="_on_double_jump_timer_timeout"]

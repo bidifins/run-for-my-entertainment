@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://df6qjcnw1atpn"]
 
 [ext_resource type="Script" uid="uid://bqe3klqichice" path="res://addons/talo/samples/authentication/scripts/in_game.gd" id="1_is44q"]
+[ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="2_06n3u"]
 [ext_resource type="Theme" uid="uid://ce2uyi827vc5x" path="res://addons/talo/samples/authentication/assets/theme.tres" id="2_7u3gt"]
+[ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="4_ps2a5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8lpu0"]
+font = ExtResource("4_ps2a5")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [node name="InGame" type="Node2D" unique_id=1917541957]
 script = ExtResource("1_is44q")
@@ -12,20 +20,19 @@ anchors_preset = 0
 offset_right = 1080.0
 offset_bottom = 720.0
 
-[node name="Background" type="ColorRect" parent="UI" unique_id=2132531537]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.121569, 0.160784, 0.215686, 1)
+[node name="Panel" type="Sprite2D" parent="UI" unique_id=335524497]
+position = Vector2(581, 384)
+texture = ExtResource("2_06n3u")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1922479403]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 43.0
+offset_top = 40.0
+offset_right = 43.0
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 40
@@ -45,6 +52,7 @@ size_flags_vertical = 0
 theme = ExtResource("2_7u3gt")
 text = "What would you like to do,
 {username}?"
+label_settings = SubResource("LabelSettings_8lpu0")
 horizontal_alignment = 1
 
 [node name="ChangePassword" type="Button" parent="UI/MarginContainer/VBoxContainer" unique_id=2046923261]
@@ -62,6 +70,7 @@ theme = ExtResource("2_7u3gt")
 text = "Change email"
 
 [node name="ChangeIdentifier" type="Button" parent="UI/MarginContainer/VBoxContainer" unique_id=1344734503]
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -76,6 +85,7 @@ theme = ExtResource("2_7u3gt")
 text = "Log out"
 
 [node name="Delete" type="Button" parent="UI/MarginContainer/VBoxContainer" unique_id=1747733249]
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 4

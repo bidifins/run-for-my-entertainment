@@ -10,6 +10,7 @@ const FLIP_TIME = 0.25
 func _ready() -> void:
 	_start_bounce()
 	_start_flip()
+	$UI/Highscore_Label.text = "Highscore : " + _fmt(PlayerData.high_score)
 
 func _start_bounce() -> void:
 	var start_y = pic.position.y
@@ -44,3 +45,21 @@ func _on_customize_button_pressed() -> void:
 	var tw = create_tween()
 	tw.tween_property($BattleCatsMusicMainTheme, "volume_db", -60.0, 2.5)
 	tw.tween_callback($BattleCatsMusicMainTheme.stop)
+
+func _on_account_button_pressed() -> void:
+	Transition.change_scene("res://addons/talo/samples/authentication/authentication.tscn")
+	$DeploySound2.play()
+	
+	var tw = create_tween()
+	tw.tween_property($BattleCatsMusicMainTheme, "volume_db", -60.0, 2.5)
+	tw.tween_callback($BattleCatsMusicMainTheme.stop)
+
+#formatting
+func _fmt(n: int) -> String:
+	var s = str(absi(n))
+	var out = ""
+	for i in s.length():
+		if i > 0 and (s.length() - i) % 3 == 0:
+			out += "."
+		out += s[i]
+	return ("-" if n < 0 else "") + out

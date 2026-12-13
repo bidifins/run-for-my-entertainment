@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dm7gripyyi4o8"]
+
+[ext_resource type="Script" uid="uid://b1sobygkefhkg" path="res://scenes/layout/layout-test/scene/chunk.gd" id="1_7uu8h"]
+[ext_resource type="Texture2D" uid="uid://cehdagod8kibc" path="res://asset/level asset/Floor.png" id="2_femtb"]
+[ext_resource type="PackedScene" uid="uid://c2kkvir412rsv" path="res://scenes/layout/Obstacle/Platform.tscn" id="4_wns6i"]
+[ext_resource type="PackedScene" uid="uid://dq436c7joxxiw" path="res://scenes/layout/Obstacle/Spikes.tscn" id="5_ln5tt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(1280, 88)
+
+[node name="Layout5" type="Node2D" unique_id=617165992]
+script = ExtResource("1_7uu8h")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=184054487]
+
+[node name="LayoutTest1" type="Sprite2D" parent="StaticBody2D" unique_id=91575012]
+position = Vector2(640, 676)
+texture = ExtResource("2_femtb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1949090415]
+visible = false
+position = Vector2(640, 676)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Spikes" parent="." unique_id=1740495631 instance=ExtResource("5_ln5tt")]
+position = Vector2(227, 603)
+
+[node name="Spikes2" parent="." unique_id=233554762 instance=ExtResource("5_ln5tt")]
+position = Vector2(346, 603)
+
+[node name="Spikes3" parent="." unique_id=196356238 instance=ExtResource("5_ln5tt")]
+position = Vector2(466, 603)
+
+[node name="Spikes4" parent="." unique_id=1851707599 instance=ExtResource("5_ln5tt")]
+position = Vector2(586, 603)
+
+[node name="Spikes5" parent="." unique_id=1725406235 instance=ExtResource("5_ln5tt")]
+position = Vector2(705, 603)
+
+[node name="Spikes6" parent="." unique_id=677753509 instance=ExtResource("5_ln5tt")]
+position = Vector2(825, 603)
+
+[node name="Spikes7" parent="." unique_id=1262422874 instance=ExtResource("5_ln5tt")]
+position = Vector2(945, 603)
+
+[node name="Spikes8" parent="." unique_id=1350219090 instance=ExtResource("5_ln5tt")]
+position = Vector2(1065, 603)
+
+[node name="Spikes9" parent="." unique_id=911490714 instance=ExtResource("5_ln5tt")]
+position = Vector2(931, 490)
+
+[node name="Platform" parent="." unique_id=1646496745 instance=ExtResource("4_wns6i")]
+position = Vector2(269, 535)
+
+[node name="Platform4" parent="." unique_id=445795489 instance=ExtResource("4_wns6i")]
+position = Vector2(430, 535)
+
+[node name="Platform2" parent="." unique_id=1412530079 instance=ExtResource("4_wns6i")]
+position = Vector2(591, 535)
+
+[node name="Platform5" parent="." unique_id=1842197689 instance=ExtResource("4_wns6i")]
+position = Vector2(752, 535)
+
+[node name="Platform3" parent="." unique_id=453931534 instance=ExtResource("4_wns6i")]
+position = Vector2(913, 535)

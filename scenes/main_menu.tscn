@@ -23,10 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://ddun16q3ycxh2" path="res://asset/main menu asset/settings panel.png" id="19_ojb7r"]
 [ext_resource type="Script" uid="uid://bj3orsci06inr" path="res://script/setting_panel.gd" id="20_8uw0o"]
 [ext_resource type="Texture2D" uid="uid://c58ot256njub0" path="res://asset/main menu asset/credit panel.png" id="20_ojb7r"]
-[ext_resource type="Texture2D" uid="uid://d1pvm8idtjitb" path="res://asset/main menu asset/htp_panel1.png" id="21_e5qqf"]
 [ext_resource type="Texture2D" uid="uid://cg4yuxodi8hg3" path="res://asset/main menu asset/close_icon.png" id="21_ka3nr"]
 [ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="21_ql5ya"]
 [ext_resource type="Texture2D" uid="uid://doc32hwo8ordf" path="res://asset/main menu asset/next_icon.png" id="26_imjy1"]
+[ext_resource type="StyleBox" uid="uid://bicnsmrje8ocb" path="res://asset/Panel.tres" id="26_ip0br"]
 [ext_resource type="Texture2D" uid="uid://bii314xojms36" path="res://asset/main menu asset/htp_asset1.png" id="27_u5051"]
 [ext_resource type="Texture2D" uid="uid://bxdr2shcmca3i" path="res://asset/main menu asset/htp_asset3.png" id="29_ai24q"]
 [ext_resource type="Texture2D" uid="uid://b7byew1ose8ab" path="res://asset/main menu asset/htp_asset4.png" id="30_qby1g"]
@@ -41,6 +41,12 @@ shader_parameter/color_a = Color(0.00028734058, 0.21567088, 0.70792735, 1)
 shader_parameter/color_b = Color(3.128499e-07, 0.1763646, 0.46866703, 1)
 shader_parameter/tiles = 12.0
 shader_parameter/direction = Vector2(0.05, 0.05)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mm1bc"]
+font = ExtResource("21_ql5ya")
+font_size = 30
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oiatc"]
 texture = ExtResource("19_ojb7r")
@@ -59,9 +65,6 @@ font = ExtResource("21_ql5ya")
 font_size = 30
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e5qqf"]
-texture = ExtResource("21_e5qqf")
 
 [sub_resource type="LabelSettings" id="LabelSettings_u5051"]
 font = ExtResource("21_ql5ya")
@@ -122,6 +125,15 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("3_8u0te")
 metadata/_edit_use_anchors_ = true
+
+[node name="Highscore_Label" type="Label" parent="UI" unique_id=457554688]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 539.0
+offset_right = 780.0
+offset_bottom = 584.0
+text = "Highscore : 0"
+label_settings = SubResource("LabelSettings_mm1bc")
 
 [node name="Customize_button" type="TextureButton" parent="UI" unique_id=932847883]
 layout_mode = 0
@@ -296,7 +308,7 @@ offset_left = 100.0
 offset_top = 50.0
 offset_right = 1191.0
 offset_bottom = 721.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+theme_override_styles/panel = ExtResource("26_ip0br")
 
 [node name="HTP_close_button" type="Button" parent="UI/HTP_panel" unique_id=1325796171]
 layout_mode = 0
@@ -345,7 +357,7 @@ offset_left = 100.0
 offset_top = 50.0
 offset_right = 1191.0
 offset_bottom = 721.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+theme_override_styles/panel = ExtResource("26_ip0br")
 
 [node name="HTP_close_button" type="Button" parent="UI/HTP_panel2" unique_id=1441757198]
 layout_mode = 0
@@ -404,7 +416,7 @@ offset_left = 100.0
 offset_top = 50.0
 offset_right = 1191.0
 offset_bottom = 721.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+theme_override_styles/panel = ExtResource("26_ip0br")
 
 [node name="HTP_close_button" type="Button" parent="UI/HTP_panel3" unique_id=1486746861]
 layout_mode = 0
@@ -466,7 +478,7 @@ offset_left = 100.0
 offset_top = 50.0
 offset_right = 1191.0
 offset_bottom = 721.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_e5qqf")
+theme_override_styles/panel = ExtResource("26_ip0br")
 
 [node name="HTP_close_button" type="Button" parent="UI/HTP_panel4" unique_id=133779467]
 layout_mode = 0
@@ -524,6 +536,7 @@ bus = &"SFX"
 [connection signal="pressed" from="UI/Credit_button" to="UI" method="_on_credit_button_pressed"]
 [connection signal="pressed" from="UI/Deploy_button" to="." method="_on_deploy_button_pressed"]
 [connection signal="pressed" from="UI/Setting_button" to="UI" method="_on_setting_button_pressed"]
+[connection signal="pressed" from="UI/Account_button" to="." method="_on_account_button_pressed"]
 [connection signal="pressed" from="UI/Setting_panel/Setting_button_close" to="UI" method="_on_setting_button_close_pressed"]
 [connection signal="pressed" from="UI/Credit_panel/Credit_button_panel" to="UI" method="_on_credit_button_panel_pressed"]
 [connection signal="pressed" from="UI/HTP_panel/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]

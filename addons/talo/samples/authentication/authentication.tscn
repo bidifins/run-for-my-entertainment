@@ -3,23 +3,62 @@
 [ext_resource type="PackedScene" uid="uid://bjopxp3rhpinb" path="res://addons/talo/samples/authentication/states/register.tscn" id="1_5qw25"]
 [ext_resource type="Script" uid="uid://dn2sal6firbmh" path="res://addons/talo/samples/authentication/scripts/authentication.gd" id="1_aqcrf"]
 [ext_resource type="PackedScene" uid="uid://co0uou3idf65q" path="res://addons/talo/samples/authentication/states/login.tscn" id="2_fsclp"]
+[ext_resource type="Shader" uid="uid://d35y5b3ghsbs0" path="res://script/main_menu.gdshader" id="2_fsfl2"]
+[ext_resource type="Texture2D" uid="uid://c62opcdyvb56g" path="res://asset/main menu asset/main menu panel backgroud.png" id="3_6qwq8"]
 [ext_resource type="PackedScene" uid="uid://dv6o0q01wov2o" path="res://addons/talo/samples/authentication/states/verify.tscn" id="3_njdp7"]
+[ext_resource type="Texture2D" uid="uid://c68ns2djynee0" path="res://asset/customize asset/back_button.png" id="4_f2ax8"]
 [ext_resource type="PackedScene" uid="uid://b6mypp2qa8m4u" path="res://addons/talo/samples/authentication/states/change_email.tscn" id="4_vngav"]
 [ext_resource type="PackedScene" uid="uid://bdfuoxfyblqtw" path="res://addons/talo/samples/authentication/states/change_password.tscn" id="5_q15qy"]
+[ext_resource type="Texture2D" uid="uid://bu2l4gb1coxpu" path="res://asset/customize asset/back_button_hover.png" id="5_w7mfi"]
 [ext_resource type="PackedScene" uid="uid://dh520ugjh11i" path="res://addons/talo/samples/authentication/states/change_identifier.tscn" id="7_m6xjn"]
 [ext_resource type="PackedScene" uid="uid://df6qjcnw1atpn" path="res://addons/talo/samples/authentication/states/in_game.tscn" id="7_sxmru"]
 [ext_resource type="PackedScene" uid="uid://b0nvmmnpff27a" path="res://addons/talo/samples/authentication/states/forgot_password.tscn" id="8_tqrpb"]
 [ext_resource type="PackedScene" uid="uid://8aqpg6o0a1xx" path="res://addons/talo/samples/authentication/states/reset_password.tscn" id="9_6wobc"]
 [ext_resource type="PackedScene" uid="uid://d17bvaxw1qew4" path="res://addons/talo/samples/authentication/states/delete_account.tscn" id="10_gndcp"]
+[ext_resource type="AudioStream" uid="uid://bknwwcyskj04d" path="res://asset/audio/Music/The Battle Cats OST - Menu Theme (Cat base).mp3" id="14_wxlhv"]
+[ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="15_masm1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wxlhv"]
+shader = ExtResource("2_fsfl2")
+shader_parameter/color_a = Color(0.00028734058, 0.21567088, 0.70792735, 1)
+shader_parameter/color_b = Color(3.128499e-07, 0.1763646, 0.46866703, 1)
+shader_parameter/tiles = 12.0
+shader_parameter/direction = Vector2(0.05, 0.05)
 
 [node name="Authentication" type="Node2D" unique_id=779908945]
 script = ExtResource("1_aqcrf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1271255968]
+material = SubResource("ShaderMaterial_wxlhv")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_right = 1333.0
+offset_bottom = 1295.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainMenuPanelBackgroud" type="Sprite2D" parent="." unique_id=1458762025]
+modulate = Color(1, 0, 1, 0.39215687)
+position = Vector2(640, 360)
+texture = ExtResource("3_6qwq8")
 
 [node name="UI" type="Control" parent="." unique_id=1905616596]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1080.0
 offset_bottom = 720.0
+
+[node name="Back_Button" type="TextureButton" parent="UI" unique_id=888675805]
+layout_mode = 0
+offset_left = 1146.0
+offset_right = 1258.0
+offset_bottom = 168.0
+texture_normal = ExtResource("4_f2ax8")
+texture_pressed = ExtResource("5_w7mfi")
+texture_hover = ExtResource("5_w7mfi")
 
 [node name="States" type="Control" parent="UI" unique_id=2125262061]
 unique_name_in_owner = true
@@ -65,3 +104,16 @@ visible = false
 [node name="DeleteAccount" parent="UI/States" unique_id=1100626197 instance=ExtResource("10_gndcp")]
 unique_name_in_owner = true
 visible = false
+
+[node name="TheBattleCatsOstMenuTheme(catBase)" type="AudioStreamPlayer" parent="." unique_id=743192600]
+stream = ExtResource("14_wxlhv")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="DeploySound2" type="AudioStreamPlayer" parent="." unique_id=1633333834]
+stream = ExtResource("15_masm1")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="pressed" from="UI/Back_Button" to="." method="_on_back_button_pressed"]

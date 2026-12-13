@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dbqvw1fvsvihc"]
+
+[ext_resource type="Script" uid="uid://b1sobygkefhkg" path="res://scenes/layout/layout-test/scene/chunk.gd" id="1_5hycd"]
+[ext_resource type="Texture2D" uid="uid://cehdagod8kibc" path="res://asset/level asset/Floor.png" id="2_e8fbd"]
+[ext_resource type="PackedScene" uid="uid://dq436c7joxxiw" path="res://scenes/layout/Obstacle/Spikes.tscn" id="3_ynm0j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(1280, 88)
+
+[node name="Layout3" type="Node2D" unique_id=617165992]
+script = ExtResource("1_5hycd")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=184054487]
+
+[node name="LayoutTest1" type="Sprite2D" parent="StaticBody2D" unique_id=91575012]
+position = Vector2(640, 676)
+texture = ExtResource("2_e8fbd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1949090415]
+position = Vector2(640, 676)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Spikes" parent="." unique_id=1740495631 instance=ExtResource("3_ynm0j")]
+position = Vector2(1022, 601)
+
+[node name="Spikes2" parent="." unique_id=44910540 instance=ExtResource("3_ynm0j")]
+position = Vector2(259, 601)

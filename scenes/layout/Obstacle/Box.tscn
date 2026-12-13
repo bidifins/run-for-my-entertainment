@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqr7d8kjcv7c5"]
+
+[ext_resource type="Texture2D" uid="uid://1yqle5k6n30l" path="res://asset/level asset/Box.png" id="1_dkd87"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(119, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(5, 111)
+
+[node name="Box" type="Node2D" unique_id=1740495631]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1787090507]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1374139332]
+texture = ExtResource("1_dkd87")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=609472805]
+position = Vector2(-0.5, -56.5)
+shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=374981095 groups=["hazard"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1798738881]
+position = Vector2(-56.5, 2.5)
+shape = SubResource("RectangleShape2D_4kxuq")
+debug_color = Color(0.7, 0, 0, 0.41960785)

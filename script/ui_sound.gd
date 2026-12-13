@@ -5,6 +5,9 @@ extends Node
 
 func hook_buttons(root: Node) -> void:
 	for b in root.find_children("*", "BaseButton", true, false):
+		if b.has_meta("ui_sound_hooked"):
+			continue   # already connected, skip it
+		b.set_meta("ui_sound_hooked", true)
 		b.mouse_entered.connect(_on_hover.bind(b))
 		b.focus_entered.connect(_on_focus.bind(b))
 		b.pressed.connect(click_player.play)
