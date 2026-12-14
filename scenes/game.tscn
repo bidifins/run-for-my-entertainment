@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://cpknaxmxcfwl8" path="res://asset/player-asset/Hover_Quarter.png" id="22_js0lu"]
 [ext_resource type="Texture2D" uid="uid://dj0wnpeym1j2e" path="res://asset/player-asset/Hover_Half.png" id="23_gxtfn"]
 [ext_resource type="Texture2D" uid="uid://c4vinwtbhiipl" path="res://asset/player-asset/Pause_Button.png" id="23_suyxu"]
-[ext_resource type="Script" uid="uid://dgpevogvyiqdo" path="res://scenes/pause_button.gd" id="24_sgl2t"]
+[ext_resource type="Script" uid="uid://dgpevogvyiqdo" path="res://script/pause_button.gd" id="24_sgl2t"]
 [ext_resource type="Texture2D" uid="uid://c5nxk2k3bs6by" path="res://asset/player-asset/Hover_Full.png" id="24_twgab"]
 [ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="25_qnb83"]
 [ext_resource type="Script" uid="uid://ipk0m7aiw1fl" path="res://script/gameover_panel.gd" id="27_js0lu"]
@@ -171,7 +171,6 @@ outline_color = Color(0, 0, 0, 1)
 script = ExtResource("1_feb5d")
 layouts = Array[PackedScene]([ExtResource("3_sgl2t"), ExtResource("4_qouja"), ExtResource("4_e1j6l"), ExtResource("5_pl11u"), ExtResource("6_bhx41")])
 start_chunk = ExtResource("2_suyxu")
-score_per_layout = 1000
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=513834706]
 scroll_offset = Vector2(640, 360)

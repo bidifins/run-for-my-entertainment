@@ -54,6 +54,14 @@ func _on_account_button_pressed() -> void:
 	tw.tween_property($BattleCatsMusicMainTheme, "volume_db", -60.0, 2.5)
 	tw.tween_callback($BattleCatsMusicMainTheme.stop)
 
+func _on_leaderboard_button_pressed() -> void:
+	Transition.change_scene("res://addons/talo/samples/leaderboards/leaderboard.tscn")
+	$DeploySound2.play()
+	
+	var tw = create_tween()
+	tw.tween_property($BattleCatsMusicMainTheme, "volume_db", -60.0, 2.5)
+	tw.tween_callback($BattleCatsMusicMainTheme.stop)
+
 #formatting
 func _fmt(n: int) -> String:
 	var s = str(absi(n))

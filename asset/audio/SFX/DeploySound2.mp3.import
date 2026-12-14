@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/DeploySound2.mp3-3732244753b32898994ab1e4d2e5
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

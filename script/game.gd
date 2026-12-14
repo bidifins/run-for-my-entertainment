@@ -2,7 +2,6 @@ extends Node2D
 
 @export var layouts : Array[PackedScene]
 @export var start_chunk : PackedScene
-@export var score_per_layout = 100
 
 @onready var background = $Parallax2D
 @onready var chunk_holder = $Chunks # layout container
@@ -20,12 +19,17 @@ const EXPLOSION_FADE = 0.8
 const SPAWN_AHEAD_X = 2000.0 # layout spawner position
 const DESPAWN_X = -300.0 # layout delete distance
 
-const BASE_SPEED = 600.0
-const MAX_SPEED = 1800.0
-const SPEED_INCREASE = 1.0
+const BASE_SPEED = 600
+const MAX_SPEED = 3000
+const SPEED_INCREASE = 2.5
 const DASH_BONUS_SPEED = 1000.0
 const MAX_DASH_COUNT = 3
 const MAX_DOUBLE_JUMP_COUNT = 3
+
+const REST_MIN = 3
+const REST_MAX = 5
+
+var chunks_until_rest = randi_range(REST_MIN, REST_MAX)
 
 var current_speed = BASE_SPEED
 var dash_bonus_active = false
@@ -43,7 +47,7 @@ var doublejump_count = MAX_DOUBLE_JUMP_COUNT:
 
 var score = 0
 
-const MONEY_PER_SCORE = 0.1
+const MONEY_PER_SCORE = 0.25
 
 const max_lives = 3
 var live_count = max_lives
@@ -89,8 +93,12 @@ func _spawn_chunk() -> void:
 	if not spawned_start and start_chunk:
 		scene = start_chunk
 		spawned_start = true
+	elif start_chunk and chunks_until_rest <= 0:
+		scene = start_chunk
+		chunks_until_rest = randi_range(REST_MIN, REST_MAX)
 	else:
 		scene = _pick_chunk()
+		chunks_until_rest -= 1
 	last_scene = scene
 
 	var chunk: Chunk = scene.instantiate()
@@ -101,7 +109,7 @@ func _spawn_chunk() -> void:
 	
 func _pick_chunk() -> PackedScene:
 	if layouts.size() == 1:
-		return layouts[0]   # nothing else to choose from
+		return layouts[0]
 
 	var scene: PackedScene = layouts.pick_random()
 	while scene == last_scene:
@@ -111,7 +119,7 @@ func _pick_chunk() -> PackedScene:
 func _on_score_timer_timeout() -> void:
 	if is_over:
 		return
-	score += 50 if dash_bonus_active else 1
+	score += 150 if dash_bonus_active else 1
 	$UI/ScoreLabel.text = "Score : " + _fmt(score)
 
 func _update_life_ui() -> void:

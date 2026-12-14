@@ -37,4 +37,4 @@ offset_bottom = 522.0
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1534491294]
 layout_mode = 2
-columns = 5
+columns = 4

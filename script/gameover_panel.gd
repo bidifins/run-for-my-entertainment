@@ -19,7 +19,14 @@ const SHOW_DELAY = 1
 
 var run_score = 0
 
+var rest_pos = {} 
+var tweens = {}  
+
+const SLIDE_IN_TIME = 0.35
+const SLIDE_OUT_TIME = 0.25
+
 func _ready() -> void:
+	rest_pos[self] = position
 	visible = false
 	game.game_over.connect(_on_game_over)
 	retry_button.pressed.connect(_on_retry)
@@ -47,7 +54,7 @@ func _on_game_over(final_score: int, earned: int, is_record: bool) -> void:
 	submitted_label.visible = false
 
 	await get_tree().create_timer(SHOW_DELAY).timeout
-	visible = true
+	slide_in(self, Vector2.DOWN)
 
 func _on_submit() -> void:
 	submit_button.disabled = true
@@ -63,7 +70,21 @@ func _on_retry() -> void:
 func _on_main_menu() -> void:
 	Transition.change_scene(MENU_SCENE)
 	$"../../Sound/DeploySound2".play()
-	
+
+func slide_in(panel: Control, from: Vector2) -> void:
+	_kill_tween(panel)
+	var screen = get_viewport_rect().size
+	panel.position = rest_pos[panel] + from * screen
+	panel.visible = true
+	var tw := create_tween()
+	tweens[panel] = tw
+	tw.tween_property(panel, "position", rest_pos[panel], SLIDE_IN_TIME) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func _kill_tween(panel: Control) -> void:
+	if tweens.has(panel) and tweens[panel]:
+		tweens[panel].kill()
+
 #formatting
 func _fmt(n: int) -> String:
 	var s = str(absi(n))

@@ -331,9 +331,7 @@ chosen as our new entertainer!
 
 You have been provided with your very 
 own \"OPERARII\".
-
-This lil guy will help your way on the
-entertainment industry. hopefully."
+"
 label_settings = SubResource("LabelSettings_u5051")
 
 [node name="htp_next1" type="Button" parent="UI/HTP_panel" unique_id=1724555765]
@@ -379,11 +377,11 @@ text = "Control :
 W or Up Arrow to jump
 D or Right Arrow to dash
 Doing a jump on the air allow you to 
-hover.
-
-Your \"OPERARII\" is fragile, they only
-have 3 Lifes, run out and they exploded!
-(they are fine dont worry)"
+hover. (Double Jump)
+S or Down Arrow allow you to fast
+falling in midair.
+Dashing allow you to move faster and
+gain score faster"
 label_settings = SubResource("LabelSettings_v2sba")
 
 [node name="htp_previous1" type="Button" parent="UI/HTP_panel2" unique_id=1034848229]
@@ -434,9 +432,10 @@ offset_top = 117.0
 offset_right = 212.0
 offset_bottom = 258.0
 theme_override_font_sizes/font_size = 50
-text = "Survive by jumping over obstacle, 
-different stages and stuff, the more 
-you go the faster the stages is.
+text = "Dash and Hover have maximum of 3 uses. Using
+either one will deplete their usage but it will be
+refilled every 10 second. Your life however will
+never recover so be careful!
 
 Go as far as you can and gain score on
 how far you go. You also gain money
@@ -512,8 +511,8 @@ offset_bottom = 362.0
 text = "That is all for the
 information.
 
-Good Luck there,
-The Entertainer!!!"
+GOOD LUCK!
+- bidifins"
 label_settings = SubResource("LabelSettings_mti6b")
 
 [node name="BattleCatsMusicMainTheme" type="AudioStreamPlayer" parent="." unique_id=345860811]
@@ -537,6 +536,7 @@ bus = &"SFX"
 [connection signal="pressed" from="UI/Deploy_button" to="." method="_on_deploy_button_pressed"]
 [connection signal="pressed" from="UI/Setting_button" to="UI" method="_on_setting_button_pressed"]
 [connection signal="pressed" from="UI/Account_button" to="." method="_on_account_button_pressed"]
+[connection signal="pressed" from="UI/Leaderboard_button" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="UI/Setting_panel/Setting_button_close" to="UI" method="_on_setting_button_close_pressed"]
 [connection signal="pressed" from="UI/Credit_panel/Credit_button_panel" to="UI" method="_on_credit_button_panel_pressed"]
 [connection signal="pressed" from="UI/HTP_panel/HTP_close_button" to="UI" method="_on_htp_close_button_pressed"]

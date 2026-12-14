@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://b130i3slrurbc" path="res://addons/talo/samples/leaderboards/scripts/leaderboard.gd" id="1_ul1ks"]
 [ext_resource type="Shader" uid="uid://d35y5b3ghsbs0" path="res://script/main_menu.gdshader" id="2_55vjo"]
 [ext_resource type="Theme" uid="uid://ce2uyi827vc5x" path="res://addons/talo/samples/authentication/assets/theme.tres" id="2_aw1ey"]
+[ext_resource type="LabelSettings" uid="uid://qx6i7e4pui8k" path="res://asset/yes.tres" id="2_vbpiv"]
 [ext_resource type="Texture2D" uid="uid://c62opcdyvb56g" path="res://asset/main menu asset/main menu panel backgroud.png" id="3_vbpiv"]
 [ext_resource type="Texture2D" uid="uid://c68ns2djynee0" path="res://asset/customize asset/back_button.png" id="4_802v5"]
 [ext_resource type="Texture2D" uid="uid://bu2l4gb1coxpu" path="res://asset/customize asset/back_button_hover.png" id="5_yiad2"]
 [ext_resource type="Texture2D" uid="uid://fltnpy6qx3r8" path="res://asset/customize asset/panel.png" id="6_5t3jr"]
 [ext_resource type="FontFile" uid="uid://ddqwmt6657uyv" path="res://asset/FingerPaint-Regular.ttf" id="8_qaivh"]
 [ext_resource type="Texture2D" uid="uid://c440cdu0lrvuj" path="res://asset/main menu asset/main_menu_oper.png" id="9_osi2w"]
+[ext_resource type="AudioStream" uid="uid://c0qsqvydld1ra" path="res://asset/audio/SFX/DeploySound2.mp3" id="11_yiad2"]
+[ext_resource type="AudioStream" uid="uid://bknwwcyskj04d" path="res://asset/audio/Music/The Battle Cats OST - Menu Theme (Cat base).mp3" id="12_5t3jr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_etd4a"]
 shader = ExtResource("2_55vjo")
@@ -17,21 +20,18 @@ shader_parameter/color_b = Color(3.128499e-07, 0.1763646, 0.46866703, 1)
 shader_parameter/tiles = 12.0
 shader_parameter/direction = Vector2(0.05, 0.05)
 
-[sub_resource type="LabelSettings" id="LabelSettings_4kxuq"]
+[sub_resource type="LabelSettings" id="LabelSettings_8lpu0"]
 font = ExtResource("8_qaivh")
 font_size = 30
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_mti6b"]
-font = ExtResource("8_qaivh")
-font_size = 30
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_ubjch"]
+font_color = Color(0, 0, 0, 1)
 
 [node name="Leaderboard" type="Node2D" unique_id=2055924915]
 script = ExtResource("1_ul1ks")
-leaderboard_internal_name = "team-scores"
+entry_label_settings = ExtResource("2_vbpiv")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=101003090]
 material = SubResource("ShaderMaterial_etd4a")
@@ -58,128 +58,74 @@ texture_normal = ExtResource("4_802v5")
 texture_pressed = ExtResource("5_yiad2")
 texture_hover = ExtResource("5_yiad2")
 
+[node name="MainMenuOper" type="Sprite2D" parent="." unique_id=474764579]
+position = Vector2(860, 397)
+texture = ExtResource("9_osi2w")
+
 [node name="UI" type="Control" parent="." unique_id=575900823]
-visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1080.0
+offset_right = 1130.0
 offset_bottom = 720.0
 
 [node name="Panel" type="Sprite2D" parent="UI" unique_id=1482143993]
 position = Vector2(581, 384)
 texture = ExtResource("6_5t3jr")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=565311974]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer" unique_id=25159751]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 24
-
-[node name="LeaderboardName" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=869659408]
+[node name="LeaderboardName" type="Label" parent="UI" unique_id=869659408]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1000, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 57.0
+offset_top = 82.0
+offset_right = 1107.0
+offset_bottom = 127.0
 size_flags_vertical = 0
 theme = ExtResource("2_aw1ey")
-text = "{leaderboard} entries"
-horizontal_alignment = 1
+text = "Leaderboard"
+label_settings = SubResource("LabelSettings_8lpu0")
 autowrap_mode = 2
 
-[node name="InfoLabel" type="Label" parent="UI/MarginContainer/VBoxContainer" unique_id=638995712]
+[node name="InfoLabel" type="Label" parent="UI" unique_id=638995712]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(400, 2.08165e-12)
-layout_mode = 2
+layout_mode = 0
+offset_left = 54.0
+offset_top = 125.0
+offset_right = 454.0
+offset_bottom = 148.0
 size_flags_horizontal = 4
 text = "Loading..."
+label_settings = SubResource("LabelSettings_ubjch")
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/MarginContainer/VBoxContainer" unique_id=1643490253]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI" unique_id=1643490253]
 custom_minimum_size = Vector2(2.08165e-12, 300)
-layout_mode = 2
+layout_mode = 0
+offset_left = 64.0
+offset_top = 177.0
+offset_right = 1120.0
+offset_bottom = 659.0
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Entries" type="VBoxContainer" parent="UI/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1750082725]
+[node name="Entries" type="VBoxContainer" parent="UI/ScrollContainer" unique_id=1750082725]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(2.08165e-12, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="Username" type="TextEdit" parent="UI/MarginContainer/VBoxContainer" unique_id=176938907]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(400, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("2_aw1ey")
-placeholder_text = "Username"
+[node name="DeploySound2" type="AudioStreamPlayer" parent="." unique_id=919310165]
+stream = ExtResource("11_yiad2")
+autoplay = true
+bus = &"SFX"
 
-[node name="Submit" type="Button" parent="UI/MarginContainer/VBoxContainer" unique_id=600253215]
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("2_aw1ey")
-text = "Add entry"
+[node name="TheBattleCatsOstMenuTheme(catBase)" type="AudioStreamPlayer" parent="." unique_id=1777511405]
+stream = ExtResource("12_5t3jr")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
-[node name="Filter" type="Button" parent="UI/MarginContainer/VBoxContainer" unique_id=859629030]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("2_aw1ey")
-text = "Blue team scores"
-
-[node name="Fake UI LOLOL" type="Control" parent="." unique_id=1689587569]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Panel" type="Sprite2D" parent="Fake UI LOLOL" unique_id=1086753345]
-position = Vector2(581, 384)
-texture = ExtResource("6_5t3jr")
-
-[node name="Label" type="Label" parent="Fake UI LOLOL" unique_id=1567375456]
-layout_mode = 0
-offset_left = 70.0
-offset_top = 83.0
-offset_right = 267.0
-offset_bottom = 128.0
-text = "Leaderboard"
-label_settings = SubResource("LabelSettings_4kxuq")
-
-[node name="Label2" type="Label" parent="Fake UI LOLOL" unique_id=940960788]
-layout_mode = 0
-offset_left = 59.0
-offset_top = 170.0
-offset_right = 256.0
-offset_bottom = 215.0
-text = "1. TEST2 - 10.0000
-2. TEST4 - 9.000
-3. TEST (YOU) - 8.000
-4. TEST6 - 7.000
-5. TEST9 - 6.000
-6. TEST1 - 5.000
-7. TEST5 - 4.000
-8. TEST3 - 3.000
-9. TEST7 - 2.000
-10. TEST8 - 1.000"
-label_settings = SubResource("LabelSettings_mti6b")
-
-[node name="MainMenuOper" type="Sprite2D" parent="." unique_id=474764579]
-position = Vector2(860, 397)
-texture = ExtResource("9_osi2w")
-
-[connection signal="pressed" from="UI/MarginContainer/VBoxContainer/Submit" to="." method="_on_submit_pressed"]
-[connection signal="pressed" from="UI/MarginContainer/VBoxContainer/Filter" to="." method="_on_filter_pressed"]
+[connection signal="pressed" from="Back_Button" to="." method="_on_back_button_pressed"]

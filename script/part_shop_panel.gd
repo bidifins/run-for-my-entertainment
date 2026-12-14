@@ -14,13 +14,16 @@ const EQUIPPED_COLOR = Color("#ffd60a")
 const FONT = preload("res://asset/FingerPaint-Regular.ttf")
 const FONT_SIZE = 20
 
+var _dirty = true
+
 func _ready() -> void:
 	title.text = part.capitalize()
 	grid.add_theme_constant_override("h_separation", GAP)
 	grid.add_theme_constant_override("v_separation", GAP)
-	PlayerData.money_changed.connect(func(_m): _refresh())
-	PlayerData.colors_changed.connect(_refresh)
-	_refresh()
+	PlayerData.money_changed.connect(func(_m): _mark_dirty())
+	PlayerData.colors_changed.connect(_mark_dirty)
+	visibility_changed.connect(_refresh_if_needed)
+	_refresh_if_needed()
 
 func _refresh() -> void:
 	for c in grid.get_children():
@@ -32,7 +35,7 @@ func _refresh() -> void:
 
 func _make_item_button(id: String) -> Button:
 	var item: Dictionary = ShopCatalog.COLORS[id]
-	var color := Color(item["color"])
+	var color = Color(item["color"])
 
 	var is_equipped := PlayerData.get_part_color_id(part) == id
 	var status: String
@@ -43,17 +46,17 @@ func _make_item_button(id: String) -> Button:
 	else:
 		status = "$" + str(item["price"])
 
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(155, 120)
+	var b = Button.new()
+	b.custom_minimum_size = Vector2(210, 120)
 	b.text = item["name"] + "\n" + status
 	b.pressed.connect(_on_item_pressed.bind(id))
 
 	var border_color := EQUIPPED_COLOR if is_equipped else color.darkened(0.45)
 	var border_width := EQUIPPED_OUTLINE if is_equipped else OUTLINE
 
-	var normal := _make_style(color, border_color, border_width)
-	var hover := _make_style(color.lightened(0.15), border_color, border_width)
-	var pressed := _make_style(color.darkened(0.15), border_color, border_width)
+	var normal = _make_style(color, border_color, border_width)
+	var hover = _make_style(color.lightened(0.15), border_color, border_width)
+	var pressed = _make_style(color.darkened(0.15), border_color, border_width)
 
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
@@ -80,3 +83,12 @@ func _on_item_pressed(id: String) -> void:
 			purchase_failed.emit()
 			return
 	PlayerData.set_part_color(part, id)
+
+func _mark_dirty() -> void:
+	_dirty = true
+	_refresh_if_needed()
+
+func _refresh_if_needed() -> void:
+	if _dirty and is_visible_in_tree():
+		_dirty = false
+		_refresh()

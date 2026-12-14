@@ -1,31 +1,27 @@
 extends Node2D
 
-var entry_scene = preload("res://addons/talo/samples/leaderboards/entry.tscn")
-
-@export var leaderboard_internal_name: String = ""
+@export var leaderboard_internal_name: String = "highrunscore"
 @export var include_archived: bool
+@export var entry_label_settings: LabelSettings
+
+const YOU_COLOR = Color("#ffd60a")   # color of the player's own row
+var _you_settings = LabelSettings
 
 @onready var leaderboard_name: Label = %LeaderboardName
 @onready var entries_container: VBoxContainer = %Entries
 @onready var info_label: Label = %InfoLabel
-@onready var username: TextEdit = %Username
-@onready var filter_button: Button = %Filter
 
 var _entries_error: bool
-var _filter: String = "All"
-var _filter_idx: int
-
 
 func _ready() -> void:
-	leaderboard_name.text = leaderboard_name.text.replace(
-		"{leaderboard}",
-		leaderboard_internal_name,
-	)
+	if entry_label_settings:
+		_you_settings = entry_label_settings.duplicate()
+		_you_settings.font_color = YOU_COLOR
 	await _load_entries()
 	_set_entry_count()
+	UISound.hook_buttons(self)
 
-
-func _set_entry_count():
+func _set_entry_count() -> void:
 	if entries_container.get_child_count() == 0:
 		info_label.text = (
 			"No entries yet!"
@@ -34,82 +30,65 @@ func _set_entry_count():
 		)
 	else:
 		info_label.text = "%s entries" % entries_container.get_child_count()
-		if _filter != "All":
-			info_label.text += " (%s team)" % _filter
-
-
-func _create_entry(entry: TaloLeaderboardEntry) -> void:
-	var entry_instance = entry_scene.instantiate()
-	entry_instance.set_data(entry)
-	entries_container.add_child(entry_instance)
-
-
-func _build_entries() -> void:
-	for child in entries_container.get_children():
-		child.queue_free()
-
-	var entries = Talo.leaderboards.get_cached_entries(leaderboard_internal_name)
-	if _filter != "All":
-		entries = entries.filter(
-			func(entry: TaloLeaderboardEntry):
-				return entry.get_prop("team", "") == _filter,
-		)
-
-	for entry in entries:
-		_create_entry(entry)
-
 
 func _load_entries() -> void:
-	var page := 0
-	var done := false
+	var page = 0
+	var done = false
 
-	while !done:
+	while not done:
 		var options := Talo.leaderboards.GetEntriesOptions.new()
 		options.page = page
 		options.include_archived = include_archived
 
-		var res := await Talo.leaderboards.get_entries(leaderboard_internal_name, options)
+		var res = await Talo.leaderboards.get_entries(leaderboard_internal_name, options)
 
 		if not is_instance_valid(res):
 			_entries_error = true
 			return
 
-		var entries := res.entries
-		var is_last_page := res.is_last_page
-
-		if is_last_page:
+		if res.is_last_page:
 			done = true
 		else:
 			page += 1
 
 	_build_entries()
 
+func _build_entries() -> void:
+	for child in entries_container.get_children():
+		entries_container.remove_child(child)
+		child.queue_free()
 
-func _on_submit_pressed() -> void:
-	await Talo.players.identify("username", username.text)
-	var score := RandomNumberGenerator.new().randi_range(0, 100)
-	var team := "Blue" if RandomNumberGenerator.new().randi_range(0, 1) == 0 else "Red"
+	var entries = Talo.leaderboards.get_cached_entries(leaderboard_internal_name)
 
-	var res := await Talo.leaderboards.add_entry(leaderboard_internal_name, score, { team = team })
-	assert(res.entry != null)
-	info_label.text = "You scored %s points for the %s team!%s" % [
-		score,
-		team,
-		" Your highscore was updated!" if res.updated else "",
+	for entry in entries:
+		entries_container.add_child(_make_row(entry))
+
+func _make_row(entry: TaloLeaderboardEntry) -> Label:
+	var is_me := _is_current_player(entry)
+
+	var label := Label.new()
+	label.text = "%d. %s - %d" % [
+		entry.position + 1,
+		entry.player_alias.identifier,
+		int(entry.score),
 	]
+	if entry_label_settings:
+		label.label_settings = _you_settings if is_me else entry_label_settings
+	elif is_me:
+		label.add_theme_color_override("font_color", YOU_COLOR)   # no settings assigned
+	if is_me:
+		label.text += " (YOU)"
+	return label
 
-	_build_entries()
+func _is_current_player(entry: TaloLeaderboardEntry) -> bool:
+	if Talo.current_alias == null:
+		return false
+	return entry.player_alias.id == Talo.current_alias.id
 
-
-func _get_next_filter(idx: int) -> String:
-	return ["All", "Blue", "Red"][idx % 3]
-
-
-func _on_filter_pressed() -> void:
-	_filter_idx += 1
-	_filter = _get_next_filter(_filter_idx)
-
-	info_label.text = "Filtering on %s" % filter_button.text.to_lower()
-	filter_button.text = "%s team scores" % _get_next_filter(_filter_idx + 1)
-
-	_build_entries()
+func _on_back_button_pressed() -> void:
+	Transition.change_scene("res://scenes/main_menu.tscn")
+	$DeploySound2.play()
+	
+	var tw = create_tween()
+	tw.tween_property($"TheBattleCatsOstMenuTheme(catBase)", "volume_db", -60.0, 2.5)
+	tw.tween_callback($"TheBattleCatsOstMenuTheme(catBase)".stop)
